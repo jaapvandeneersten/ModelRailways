@@ -1,0 +1,11 @@
+.DS_Store
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.webm
+.env*
+*.pem
+*.key
+node_modules/

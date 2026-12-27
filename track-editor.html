@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisselstraat · Kato Unitrack N</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#1c3344;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--line:#d9e1e6;--blue:#1263d6;--light:#eaf3ff;--muted:#576e80;--green:#007860;--red:#b5342a}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select,input{border:1px solid var(--line);border-radius:8px;background:white;padding:8px 11px}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:20px;font-weight:550;white-space:nowrap}
+button:hover:not(:disabled){background:#f0f5f9;border-color:#b0c7d6}button:active{transform:translateY(1px)}button:disabled{opacity:.36;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #79b8ff}
+button.plain{border:1px solid transparent;background:none}button.primary{background:var(--blue);color:#fff;border-color:transparent}button.primary:hover:not(:disabled){background:#074fab}
+button.on,button.on:hover:not(:disabled){color:#0c57bd;background:var(--light);border-color:#bbdaff}svg{display:block;flex-shrink:0}header,footer,.bar,.row,.group,.tabs,.spread,main,.line{display:flex;align-items:center;gap:8px}
+header{height:70px;border-bottom:1px solid var(--line);padding:0 20px;gap:10px;flex:none}h1{font-size:21px;letter-spacing:-.7px;margin:0 8px 0 0}h2{font-size:18px;margin:0;letter-spacing:-.4px}h3{font-size:16px;margin:15px 0 5px}.sep{height:23px;border-left:1px solid var(--line);margin:0 5px}.grow{flex:1}.spread{justify-content:space-between}.group{gap:2px}.icon{padding:8px}.logo{background:#103855;color:white;padding:6px;border-radius:10px}.muted,small{color:var(--muted)}small{font-size:13px}#title{font-size:16px;font-weight:500;max-width:32vw}#title span{overflow:hidden;text-overflow:ellipsis}
+main{flex:1;min-height:0;gap:0;align-items:stretch}aside{display:flex;flex-direction:column;width:294px;flex:none;border-right:1px solid var(--line);z-index:4;background:#fff}.cap{padding:20px 16px 14px}.badge{font-size:12px;color:#38556b;background:#eef3f6;padding:4px 7px;border-radius:5px;font-weight:600}
+.tabs{padding:3px;background:#eef2f5;border-radius:9px;margin:0 15px;gap:2px}.tabs button{flex:1;padding:6px 4px;border:none;color:#4e687a;background:none}.tabs .active{background:white;color:#18374f;box-shadow:0 1px 3px #22394d20}
+#catalog{overflow:auto;padding:0 15px 16px;flex:1}.cards{display:grid;grid-template-columns:1fr 1fr;gap:9px}.sub{font-size:13px;font-weight:600;color:#526a7e;margin:19px 0 9px}
+.part{display:flex;flex-direction:column;gap:1px;align-items:flex-start;padding:9px 10px 7px;min-width:0;line-height:1.35;border-radius:9px}
+.part:hover:not(:disabled){border-color:var(--blue);background:#f2f8ff}.part svg{align-self:center;width:100%;height:42px;margin:1px 0 6px}.part small{font-size:12px;font-weight:450;font-variant-numeric:tabular-nums}.part b{font-size:14px;font-weight:600}.shelf{padding:12px 15px 16px;border-top:1px solid var(--line)}.shelf label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg width='14' height='14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2 5 5 5 5-5' fill='none' stroke='%23375268' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:30px}.shelf select{width:100%;font-size:14px}
+section{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}.bar{padding:10px 14px;border-bottom:1px solid var(--line);flex:none;gap:5px;overflow:auto}.bar .plain{padding:8px}.bar .icon{min-width:36px}#surface{flex:1;position:relative;min-height:0;overflow:hidden;background:#ecf1f5}#plot{width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}#plot [data-end],#plot [data-part]{cursor:pointer}#plot.place{cursor:crosshair}#plot.dragging{cursor:grabbing}
+.floating{position:absolute;border-radius:12px;background:#fff;border:1px solid #d6e0e7;box-shadow:0 4px 18px #1f3c5410,0 2px 4px #173a5108}
+#info{bottom:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);padding:14px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}#info .desc{flex:auto;min-width:0}#info .desc>div{font-size:14px;color:#52697a;margin-top:3px}#info .desc b{font-size:16px}#info .desc .bad,.bad{color:var(--red)}#info .desc .ok,.ok{color:var(--green)}.warn{color:#995100}
+#zoom{bottom:14px;left:16px;padding:3px;gap:0;border-radius:9px}#zoom button{padding:5px 7px}#zoom span{font-size:13px;text-align:center;min-width:48px;font-variant-numeric:tabular-nums}#scale{position:absolute;bottom:20px;right:20px;border:solid #607886;border-width:0 1.5px 1.5px;font-size:12px;text-align:center;line-height:10px;height:8px;color:#425f70}#scale span{position:relative;top:-10px}footer{min-height:39px;padding:0 18px;border-top:1px solid var(--line);font-size:13px;color:#506979;gap:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}footer button{padding:4px;font-size:13px}#status{font-weight:600}.dot{height:9px;width:9px;display:inline-block;background:currentColor;border-radius:50%}
+dialog{width:480px;max-width:94vw;border:none;border-radius:15px;color:inherit;padding:22px;box-shadow:0 12px 50px #0f273d33}dialog::backdrop{background:#0b213f54}dialog h2{font-size:21px}dialog p{margin:10px 0;color:#40586c}dialog label{flex:1;display:block;font-size:14px;font-weight:550;margin-top:14px}dialog input:not([type=checkbox]),dialog select{width:100%;display:block;margin-top:5px;font-size:16px;font-weight:400}dialog .actions{margin-top:22px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}th,td{border-bottom:1px solid var(--line);padding:7px;text-align:left}td:last-child,th:last-child{text-align:right}a{color:var(--blue)}#toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);margin:auto;max-width:96%;background:#15354b;color:white;padding:10px 16px;border-radius:9px;width:max-content;pointer-events:none;z-index:10}
+[hidden]{display:none!important}.mobile{display:none}#load{display:none}
+@media(max-width:1100px){aside{width:263px}.bar{gap:3px;padding:8px}.bar .sep{margin:0 2px}.hideMedium{display:none}.cap{padding:14px}.part{padding:7px}.part svg{height:34px}.bar button{padding:7px}#info{gap:9px;padding:11px 13px}header{padding:0 12px;gap:5px}#title{max-width:25vw}}
+@media(max-width:890px){.hideSmall{display:none}h1{font-size:18px}.bar .word{display:none}.mobile{display:flex}aside{position:absolute;top:59px;bottom:0;left:0;box-shadow:0 12px 20px #14324c1f}aside:not(.show){display:none}header{height:59px}#info{bottom:58px}footer{gap:6px;padding:0 8px;min-height:32px}.bar{overflow-x:auto}.bar button{flex-shrink:0}#zoom{bottom:8px;left:9px}button{padding:7px}#title{max-width:32vw}}
+@media(max-width:570px){.hideXS,#xy,h1,header .sep{display:none}header{padding:0 7px}#title{max-width:36vw;font-size:14px}.bar .sep{display:none}.bar{padding:5px}.bar button,.bar .plain{padding:6px}.bar .icon{min-width:31px}#info{max-width:96%;padding:10px;gap:7px}#info .desc{flex-basis:100%}#info .desc b{font-size:14px}#info .desc>div{font-size:13px}#info button{font-size:13px;padding:6px 8px}#scale{right:10px}footer{font-size:12px}#status{font-size:12px}}
+#info.orient{width:605px;display:block;padding:13px 16px}
+#info.orient .spread{gap:6px}
+#info.orient .choices{display:flex;gap:5px;margin:10px 0 7px}
+.choices button{flex:1;min-width:0;padding:7px 4px;font-size:14px}
+#info.orient .notice{font-size:13px;min-height:19px}
+#info.orient .heading{font-weight:650;font-size:16px}
+#info.orient .controls{display:flex;gap:6px;align-items:center}
+#putSwitch{min-width:150px}
+@media(max-width:670px){#putSwitch{min-width:119px}}
+@media(max-width:390px){#putSwitch{min-width:101px}}
+#info.orient kbd{border:1px solid #c5d4e1;border-radius:4px;font:12px -apple-system,Arial;padding:1px 4px}
+#plot [data-point]{cursor:pointer}
+.part.chosen{background:#edf5ff;border-color:#3275d7}
+@media(max-width:670px){#info.orient{padding:9px 10px}#info.orient .heading{font-size:14px}#info.orient .choices{margin:7px 0 4px}#info.orient .controls{gap:3px}#info.orient button{padding:6px 5px;font-size:13px}#info.orient kbd,#info.orient .longName{display:none}#info.orient .choices button{font-size:12px;padding-inline:1px}}
+@media(max-width:390px){#info.orient .controls button{gap:2px}#info.orient .controls #putSwitch svg{display:none}}
+</style>
+<header><svg class="logo" width="37" height="37" viewBox="0 0 26 26" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 23V3M12 23V3" stroke="white"/><path d="M12 22C12 13 22 13 22 3M6 22C6 11 16 9 16 3" stroke="#7edbff"/></svg><h1>Wisselstraat</h1><i class="sep"></i><button id="title" class="plain" title="Naam en afmetingen wijzigen"></button><div class="grow"></div>
+<button class="plain" id="new" title="Nieuw plan of voorbeeld" data-ico="plus"><span class="hideSmall">Nieuw</span></button>
+<button class="plain" id="open" title="Open een opgeslagen plan" data-ico="folder"><span class="hideSmall">Openen</span></button><input type=file accept=".json,application/json" id="load">
+<button id="save" class="primary" data-ico="save" title="Plan opslaan als JSON"><span class="hideXS">Opslaan</span></button>
+<button class="plain icon" id="help" data-ico="help" title="Uitleg"></button></header>
+<main><aside id="side"><div class="cap spread"><h2>Railstukken</h2><span class="badge">KATO · N</span><button class="plain mobile" id="hide" data-ico="close" title="Sluiten"></button></div>
+<div class="tabs" id="tabs"></div><div id="catalog"></div><div class="shelf" id="shelf"><label for="port">Eerste keuze bij het plaatsen</label><select id="port"><option value="0">Begin van de wissel</option><option value="1">Rechte tak</option><option value="2">Afbuigende tak</option><option value="3">Vierde aansluiting</option></select><small id="portNote"></small></div></aside>
+<section><div class="bar">
+<button class="mobile" id="show" data-ico="rails" title="Railstukken">Rails</button>
+<button id="pointer" class="plain icon" data-ico="cursor" title="Selecteren (Esc)"></button>
+<button id="start" class="plain" data-ico="pin" title="Kies een los startpunt op de plaat"><span class="word">Startpunt</span></button>
+<button id="fill" class="plain" data-ico="wand" title="Kies twee open uiteinden en zoek een tussenstuk"><span>Vul tussenstuk</span></button>
+<i class="sep"></i><button id="undo" class="plain icon" data-ico="undo" title="Ongedaan maken (⌘Z)"></button><button id="redo" class="plain icon" data-ico="redo" title="Opnieuw (⇧⌘Z)"></button><button id="del" class="plain icon" data-ico="bin" title="Geselecteerd stuk verwijderen"></button>
+<div class="grow"></div><button class="plain icon" id="options" data-ico="settings" title="Weergave en passing"></button><button id="list" data-ico="list" title="Stuklijst"><span class="hideSmall">Stuklijst</span></button></div>
+<div id="surface"><svg id="plot" xmlns="http://www.w3.org/2000/svg"></svg><div id="toast" hidden role="status"></div><div class="floating" id="info" aria-live="polite"></div>
+<div id="zoom" class="floating row"><button class="plain" id="minus" data-ico="minus" title="Uitzoomen"></button><span id="pct"></span><button class="plain" id="plus" data-ico="plus" title="Inzoomen"></button><i class="sep"></i><button id="fit" class="plain" data-ico="fit" title="Plaat in beeld (F)"></button><button id="focus" class="plain" data-ico="focus" title="Wisselstraat in beeld"></button></div><div id="scale"></div></div></section></main>
+<footer><button class="plain" id="status" title="Details van de geometrische controle"></button><span id="count"></span><span class="hideSmall" id="ends"></span><div class="grow"></div><span id="xy" class="hideMedium"></span><button id="board" class="plain" title="Afmetingen aanpassen"></button></footer>
+<dialog id="modal"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), icons={
+ plus:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6l12 12M18 6L6 18',cursor:'M4 3l6 18 3-8 8-3z',pin:'M12 22c-1-2-8-8-8-13a8 8 0 1 1 16 0c0 5-7 11-8 13Z M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ wand:'M3 18l13-13 3 3L6 21z M12 9l3 3M6 2v6M3 5h6M18 14v6M15 17h6M21 1v3M19.5 2.5h3',
+ bin:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',undo:'M9 4L3 10l6 6M3 10h11a7 7 0 0 1 7 7v2',redo:'M15 4l6 6-6 6m6-6H10a7 7 0 0 0-7 7v2',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',folder:'M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.1',
+ list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',settings:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',
+ fit:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',focus:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 2v5m0 10v5M2 12h5m10 0h5',
+ edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',rails:'M7 2v20M17 2v20M4 5h16M4 12h16M4 19h16',check:'M4 12l5 5L20 6',ruler:'M2 7h20v10H2zM6 7v4m4-4v2m4-2v4m4-4v2'
+};
+function ico(k,n=18){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+document.querySelectorAll('[data-ico]').forEach(b=>{b.insertAdjacentHTML('afterbegin',ico(b.dataset.ico));if(b.title)b.setAttribute('aria-label',b.title)});
+const fmt=(n,d=2)=>Number(n.toFixed(d)).toString().replace('.',','),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;');
+const rad=Math.PI/180, norm=a=>((a%360)+540)%360-180, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),pos=(x,y,a=0)=>({x,y,a}),flip=p=>pos(p.x,p.y,norm(p.a+180));
+function at(p,x=0,y=0,a=0){let c=Math.cos(p.a*rad),s=Math.sin(p.a*rad);return pos(p.x+c*x-s*y,p.y+s*x+c*y,norm(p.a+a))}
+function bend(p,r,d){let R=r*Math.sign(d);return at(p,R*Math.sin(d*rad),R*(1-Math.cos(d*rad)),d)}
+const O=pos(0,0),C={},straights=[],curves=[],switches=[],crossings=[],links=[];
+function def(k,arr,name,num,props){arr.push(k);C[k]={k,name,num:'20-'+num,...props}}
+for(let [n,r,l,code] of [[6,718,186,202],[4,481,126,220]])for(let s of [-1,1]){
+ let h=s<0?'L':'R',w=s<0?'links':'rechts';
+ def('W'+n+h,switches,'Nr. '+n+' '+w,code+(s>0),{n,r,l,d:s*15});
+}
+for(let s of [-1,1]){
+ let h=s<0?'L':'R',w=s<0?'links':'rechts';
+ def('X15'+h,crossings,'15° '+w,300+(s>0),{x:true,l:186,d:s*15});
+ def('SX248'+h,links,'Enkel '+w,230+(s>0),{link:s,l:248})
+}
+def('WX310',links,'Dubbel','210',{link:2,l:310});
+for(let [l,code] of [[248,'000'],[186,'010'],[124,'020'],[64,'030'],[62,'040'],[45.5,'091'],[38,'092'],[33,'092'],[29,'091'],[60,'kit'],[93,'050']]){
+ let k=l===93?'S78':'S'+l;def(k,straights,l===93?'Schuifrail':l===60?'S60 speciaal':'S'+fmt(l),code,{l});if(l===60)C[k].num='Set nr. 4'
+}
+for(let [r,a,code] of [[718,15,150],[481,15,160],[315,15,121],[282,15,111],[249,15,101],[216,15,171],[381,30,140],[348,30,130],[348,45,132],[315,45,120],[282,45,110],[249,45,100],[216,45,170]])
+ for(let s of [-1,1])def('R'+r+'-'+a+(s<0?'L':'R'),curves,'R'+r+' · '+a+'° '+(s<0?'L':'R'),code,{r,d:s*a});
+function local(k,len){
+ let c=C[k],l=len??c.l,t=pos(l,0),ports=[flip(O),t],paths=[];
+ function line(p,L){let q=at(p,L);paths.push([p,q]);return q}
+ function arc(p,r,d){let a=[p],n=Math.ceil(Math.abs(d)/1.5);for(let i=1;i<=n;i++)a.push(bend(p,r,d*i/n));paths.push(a);return a[n]}
+ if(c.r&&!c.n)ports[1]=arc(O,c.r,c.d);
+ else line(O,l);
+ if(c.n)ports.push(arc(O,c.r,c.d));
+ if(c.x){let v=93*Math.tan(rad*c.d),p=pos(0,-v,c.d);ports.push(flip(p),line(p,l/Math.cos(rad*c.d)))}
+ if(c.link){
+  let p=pos(0,33);ports.push(flip(p),line(p,l));
+  for(let s of (c.link===2?[1,-1]:[c.link])){
+   let a=[],b=c.link===2?31:0;
+   for(let i=0;i<=48;i++){let u=i/48,y=u<.5?2*u*u:1-2*(1-u)**2;a.push(pos(b+u*(l-2*b),33*(s>0?y:1-y),Math.atan2(s*132*Math.min(u,1-u),l-2*b)/rad))}
+   paths.push(a)
+  }
+ }
+ return {paths,ports}
+}
+for(let k in C)C[k].geo=local(k);
+function piece(k,p,port=0,len,uid=0){
+ let geo=k==='S78'?local(k,len):C[k].geo,q=geo.ports[port],a=norm(p.a+180-q.a),origin=at(pos(p.x,p.y,a),-q.x,-q.y);
+ return {k,...origin,uid,...(k==='S78'?{len:len??93}:{})}
+}
+function geom(o){
+ let g=o.k==='S78'?local(o.k,o.len):C[o.k].geo,tf=p=>at(o,p.x,p.y,p.a);
+ let paths=g.paths.map(a=>a.map(tf)),ports=g.ports.map((p,i)=>({...tf(p),id:o.uid+':'+i,i,uid:o.uid})),samples=[],minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ for(let path of paths){
+  for(let j=1;j<path.length;j++){
+   let p=path[j-1],q=path[j],n=Math.ceil(dist(p,q)/3);
+   for(let h=j===1?0:1;h<=n;h++){
+    let f=h/n,x=p.x+(q.x-p.x)*f,y=p.y+(q.y-p.y)*f,a=p.a+norm(q.a-p.a)*f;
+    samples.push({x,y,a});let dx=Math.abs(Math.sin(a*rad))*12.5,dy=Math.abs(Math.cos(a*rad))*12.5;
+    minX=Math.min(minX,x-dx);minY=Math.min(minY,y-dy);maxX=Math.max(maxX,x+dx);maxY=Math.max(maxY,y+dy)
+   }
+  }
+ }
+ return {...o,paths,ports,samples,minX,minY,maxX,maxY}
+}
+
+let plan,gs,ports,openEnds,issues,residual,joins,undo=[],redo=[],sel=null,A=null,B=null,anchor=null,mode='pick',tab=0,hover=null,proposals=[],index=0,failed='',busy=false,seq=0;
+let cfg={tol:.5,labels:true,grid:true,slide:true,rmin:216},view={x:600,y:300,z:1},W,H;
+const storage='wisselstraat-n-w9r-1',plot=$('plot'),surface=$('surface');
+const edge=[[0,0],[3800,0],[3800,800],[3300,800],[3125,700],[2800,700],[2550,625],[2350,600],[850,600],[500,800],[0,800]];
+const platforms=[[[1311.067,41.399],[2468.246,351.465],[2461.258,377.545],[1304.079,67.479]],[[1330.662,138.272],[2396.079,423.749],[2386.761,458.523],[1321.345,173.045]]];
+function valkenau(adjust=false){
+ const s={name:adjust?'Valkenau · Pasvariant':'Valkenau · W9 rechts',w:3800,h:800,east:true,adjust,original:true,items:[]};
+ let ink='main';
+ function put(k,p,ref='',l){
+  let o=piece(k,p,0,l,s.items.length+1);if(ref)o.ref=ref;o.route=ink;s.items.push(o);return geom(o).ports
+ }
+ function run(p,...list){for(let v of list)p=typeof v==='string'?put(v,p)[1]:put('S78',p,'',v)[1];return p}
+ const d=adjust?5.2533:0,shift=(x,y,a,n)=>at(pos(x,y,15),n,0,a-15);
+ const w1=put('W4R',shift(2589.57593,460.06710,195,2*d),'W1');
+ const w2=put('W4L',shift(2769.238,508.2081,15,2*d),'W2');
+ const w3=put('W4R',shift(3078.4664,574.0978,180,d),'W3');
+ ink='pink';
+ const w4=put('W4L',shift(2202.1684,467.3082,15,2*d),'W4');
+ const w5=put('W6L',w2[0],'W5');
+ const K=put('X15L',shift(2333.0979,459.6727,15,2*d),'K');
+ run(K[3],'S64');
+ ink='green';
+ const w6=put('W4R',w3[0],'W6');
+ const w7=put('W4L',pos(3387.6949,639.9875,195),'W7');
+ ink='purple';
+ const w8=put('W4L',pos(2598.1808,607.5835,15),'W8');
+ ink='orange';
+ const w9=put('W4R',pos(2848.7734,623.5978,180),'W9');
+ run(w9[2],'S60','S124','S64',106.531-2*d);
+ run(w9[0],'S248','S62',104.43);
+ run(w4[1],'S60');
+ run(w4[0],'S248','S62');
+ ink='purple';run(w8[1],'S60','R481-15L','S186','R481-15R','S248','S45.5');
+ run(w8[0],'S248','S248','S186');
+ ink='main';
+ run(w1[1],'S60','S248','S186');
+ run(w1[2],'R481-15L','S248','S186');
+ run(K[0],'S248','S186');
+ run(w2[1],'S60');
+ run(w3[1],'S60','S38','S33');
+ // The unlabelled 15-degree bend on line 3 is positioned between its two nominal tangents.
+ let v=at(w3[1],131);v.y-=.268;
+ let back=run(v,'R481-15R');
+ let span=dist(K[1],back);run(K[1],'S62','S38',span-100);
+ ink='green';run(w7[1],'S60');
+ run(w7[0],'S29','R481-15L','R216-45L','R249-45L','S124');
+ ink='blue';
+ let x=3481.6681;
+ let inner=run(w2[2],'S248','S248',x-w2[2].x-496);
+ run(inner,...Array(4).fill('R216-45L'));
+ let outer=run(w6[1],'S60','S124',x-w6[1].x-184);
+ run(outer,'R249-45L','R249-45L','S29','R249-45L','R249-45L');
+ return s
+}
+function demo(){
+ let s={name:'Valkenau · Voorbeeld',w:1200,h:600,items:[]};
+ function add(k,p,i=0){let o=piece(k,p,i,undefined,s.items.length+1);s.items.push(o);return geom(o).ports}
+ function run(p,...ks){for(let k of ks)p=add(k,p)[1];return p}
+ let w=add('W6L',run(pos(60,342),'S124')),x=add('X15L',w[2],2),t=add('W6L',x[3],2);
+ run(t[1],'S248','S248');run(x[0],'S186','S124');run(x[1],'S248','S248');
+ let top=add('W6L',t[0]);run(top[1],'S186');run(top[2],'R718-15R');
+ let low=add('W6R',w[1]);run(low[2],'S186','R718-15L','S124');
+ let right=add('S248',at(low[1],188));run(right[1],'S62');
+ s.gap=[low[1].id,right[0].id];return s
+}
+function mate(a,b){return Math.abs(norm(a.a-b.a-180))<.0001&&dist(a,b)<=cfg.tol+.000001}
+const near=(p,q,r)=>(p.x-q.x)**2+(p.y-q.y)**2<r*r;
+function conflict(a,b,all){
+ if(a.maxX+25<b.minX||b.maxX+25<a.minX||a.maxY+25<b.minY||b.maxY+25<a.minY)return ''
+ let shared=[],cut=[];
+ for(let p of a.ports)for(let q of b.ports){
+  if(mate(p,q)){
+   // Two opposing #4s may connect straight to diverging, with S60 on the outer routes.
+   function blocked(g,i,h,j){return C[g.k].n===4&&i===1&&h.k!=='S60'&&!(C[h.k].n===4&&j===2)}
+   if(blocked(a,p.i,b,q.i)||blocked(b,q.i,a,p.i))return 'Op de rechte tak van nr. 4 ontbreekt de S60 met uitsparing.';
+   shared.push(p)
+  }else if(near(p,q,25)&&Math.abs(norm(p.a-q.a-180))<.0001){
+   let v=at(p,1);if((q.x-p.x)*(v.x-p.x)+(q.y-p.y)*(v.y-p.y)>0&&Math.abs((q.x-p.x)*(v.y-p.y)-(q.y-p.y)*(v.x-p.x))<.01)shared.push(p)
+  }
+ }
+ if(a.k==='S60'||b.k==='S60')for(let g of all)if(C[g.k].n===4){
+  let [u,v]=a.k==='S60'?[a,b]:[b,a];
+  for(let i of [1,2])if(u.ports.some(p=>mate(p,g.ports[i]))&&v.ports.some(p=>mate(p,g.ports[3-i])))cut.push(g.ports[i])
+ }
+ let limit=24.94;
+ for(let p of a.samples){
+  if(p.x<b.minX-25||p.y<b.minY-25||p.x>b.maxX+25||p.y>b.maxY+25)continue;
+  for(let q of b.samples){
+   if(!near(p,q,limit))continue;
+   if(!near(p,q,24)&&a.ports.some(v=>near(p,v,6))&&b.ports.some(v=>near(q,v,6))&&all.some(g=>(C[g.k].n===6||C[g.k].x)&&g.ports.some(t=>near(t,p,6)||near(t,q,6))))continue;
+   if(shared.some(v=>near(p,v,27)&&near(q,v,27)))continue;
+   if(cut.some(v=>near(p,v,47)&&near(q,v,47)))continue;
+   return 'Railbeddingen overlappen bij '+a.k+' en '+b.k+'.'
+  }
+ }
+ return ''
+}
+function boardHeight(x){
+ for(let i=2;i<edge.length-1;i++){let [a,h]=edge[i],[b,j]=edge[i+1];if(a>=x&&x>=b)return h+(j-h)*(x-a)/(b-a)}
+ return 800
+}
+function outside(g){
+ if(g.minX<-.001||g.minY<-.001||g.maxX>plan.w+.001||g.maxY>plan.h+.001)return true;
+ if(plan.east&&g.maxY>600)return g.samples.some(p=>[-12.5,0,12.5].some(y=>{let q=at(p,0,y);return q.y>boardHeight(q.x)+.001}));
+ return false
+}
+function validNew(items){
+ let extra=items.map(geom),all=[...gs,...extra];
+ for(let i=gs.length;i<all.length;i++){
+  let g=all[i];if(outside(g))return 'Dit stuk komt buiten de plaat.';
+  for(let j=0;j<i;j++){let why=conflict(g,all[j],all);if(why)return why}
+  for(let p of g.ports)for(let q of openEnds){
+   if(!mate(p,q)&&near(p,q,25)&&Math.abs(norm(p.a-q.a-180))<2)
+    return 'Naad van '+fmt(dist(p,q),3)+' mm bij een open uiteinde.'
+  }
+ }
+ return ''
+}
+function analyze(){
+ gs=plan.items.map(geom);ports=gs.flatMap(g=>g.ports);let used=new Set();joins=[];issues=[];residual=0;
+ gs.forEach((g,i)=>{
+  if(outside(g))issues.push({msg:g.k+' ligt buiten de plaat.',ids:[g.uid]});
+  for(let j=0;j<i;j++){let h=gs[j],msg=conflict(g,h,gs);if(msg)issues.push({msg,ids:[g.uid,h.uid]})}
+ });
+ ports.forEach((p,i)=>{for(let j=0;j<i;j++){let q=ports[j];if(p.uid!==q.uid&&mate(p,q)){
+  if(used.has(p.id)||used.has(q.id))issues.push({msg:'Dubbele aansluiting.',ids:[p.uid,q.uid]});
+  used.add(p.id);used.add(q.id);joins.push([p,q]);residual=Math.max(residual,dist(p,q))
+ }}});
+ openEnds=ports.filter(p=>!used.has(p.id));openEnds.forEach((p,i)=>{for(let j=0;j<i;j++){let q=openEnds[j];if(q.uid!==p.uid&&near(p,q,25)&&Math.abs(norm(p.a-q.a-180))<2)issues.push({msg:'Naad van '+fmt(dist(p,q),3)+' mm'+(Math.abs(norm(p.a-q.a-180))>.0001?' · richting wijkt '+fmt(Math.abs(norm(p.a-q.a-180)),3)+'° af':'')+'.',ids:[q.uid,p.uid]})}});
+}
+function reset(m='pick'){mode=m;sel=A=B=anchor=hover=null;proposals=[];failed='';index=0;seq++;busy=false}
+function snapshot(){return JSON.stringify(plan)}
+function persist(){
+ // Keep the previous plan format readable even in the original editor.
+ try{
+  let history=undo.slice(-30);
+  while(history.length&&history.reduce((n,v)=>n+v.length,0)>650000)history.shift();
+  localStorage.setItem(storage,JSON.stringify({plan,cfg,history}))
+ }catch{
+  try{localStorage.setItem(storage,JSON.stringify({plan,cfg}))}
+  catch{if(!persist.warned){persist.warned=true;toast('Automatisch bewaren lukt niet. Gebruik Opslaan voor een eigen bestand.')}}
+ }
+}
+function notifyEdit(ids,label,fallback=''){
+ let matches=issues.filter(i=>i.ids.some(id=>ids.has(id)));
+ if(matches.length)toast(label+' · '+matches[0].msg+(matches.length>1?' (+'+(matches.length-1)+')':''));
+ else if(fallback)toast(fallback)
+}
+function change(f,m='pick'){
+ undo.push(snapshot());if(undo.length>120)undo.shift();redo=[];reset(m);if(plan.east)plan.original=false;f();analyze();persist()
+}
+function historyStep(src,dst){if(!src.length)return;dst.push(snapshot());let old=plan;plan=JSON.parse(src.pop());reset();analyze();persist();if(old.w!==plan.w||old.h!==plan.h||!!old.east!==!!plan.east)home();else draw()}
+function nextId(){return Math.max(0,...plan.items.map(i=>i.uid))+1}
+function setExample(){let gap=plan.gap;delete plan.gap;if(gap){mode='fill';[A,B]=gap.map(id=>openEnds.find(p=>p.id===id))}}
+function candidate(k,len,port){
+ if(!A)return null;let i=port??(C[k].geo.ports.length>2?+$('port').value:0);
+ let fallback=i>=C[k].geo.ports.length;if(fallback)i=0;
+ let o=piece(k,A,i,len,nextId()),g=geom(o),why=validNew([o]);
+ return {o,g,why,i,k,fallback}
+}
+function portNames(k){
+ return C[k].n?['Begin','Rechte tak','Afbuigende tak']:['1 · links','1 · rechts','2 · links','2 · rechts']
+}
+function orienting(){return mode==='orient'&&!!hover?.g&&!!A}
+function choosePart(k){
+ if(!A||C[k].geo.ports.length===2){addPart(k);return}
+ let point=A,free=anchor,port=+$('port').value;
+ if(port>=C[k].geo.ports.length)port=0;
+ reset('orient');A=point;anchor=free;
+ $('side').classList.remove('show');
+ hover=candidate(k,undefined,port);
+ // Use a single frame for all orientations so the fixed end stays still when cycling.
+ let poses=C[k].geo.ports.map((_,i)=>geom(piece(k,A,i)));
+ let x0=Math.min(...poses.map(g=>g.minX)),x1=Math.max(...poses.map(g=>g.maxX));
+ let y0=Math.min(...poses.map(g=>g.minY)),y1=Math.max(...poses.map(g=>g.maxY));
+ let usable=Math.max(100,H-208),z=Math.min(view.z,Math.max(.05,(W-74)/(x1-x0)),usable/(y1-y0+56));
+ if(z!==view.z||screen(pos(x0,y0)).x<30||screen(pos(x1,y1)).x>W-30||screen(pos(x0,y0)).y<32||screen(pos(x1,y1)).y>usable-25){
+  view={x:(x0+x1)/2,y:(y0+y1)/2+(H-usable)/(2*z),z}
+ }
+ draw()
+}
+function setPoint(i){
+ if(!orienting())return;
+ let n=hover.g.ports.length;
+ if(i<0||i>=n)return;
+ hover=candidate(hover.k,undefined,i);draw()
+}
+function cyclePoint(){if(orienting())setPoint((hover.i+1)%hover.g.ports.length)}
+function putSwitch(){if(orienting())addPart(hover.k,undefined,hover.i)}
+function stopSwitch(){
+ if(!orienting())return;
+ let p=A,free=anchor;reset();anchor=free;A=p;draw()
+}
+function addPart(k,len,port){
+ if(!A){reset('start');hover={k};draw();toast('Klik op de plaat voor het begin van '+C[k].name+'.');$('side').classList.remove('show');return}
+ if(k==='S78'&&len==null){dialog('Schuifrail S78',numInput('length','Lengte in mm',93,78,108),()=>{let l=+$('length').value;closeModal();addPart(k,l)},'Plaatsen');return}
+ let t=candidate(k,len,port);
+ change(()=>plan.items.push(t.o));let opts=openEnds.filter(p=>p.uid===t.o.uid),i=t.i===0?1:t.i===1?0:t.i===2?(C[k].n?0:3):2;
+ A=opts.find(p=>p.i===i)||opts[0]||null;sel=t.o.uid;
+ if(A)reveal(A);$('side').classList.remove('show');draw();
+ notifyEdit(new Set([sel]),k+' geplaatst',t.fallback?'Deze wissel heeft drie aansluitingen en is aan het begin gekoppeld.':'')
+}
+function remove(){if(sel===null)return;let uid=sel,old=joins.flatMap(([p,q])=>p.uid===uid?[q.id]:q.uid===uid?[p.id]:[]);
+ change(()=>plan.items=plan.items.filter(p=>p.uid!==uid));let free=old.map(id=>openEnds.find(p=>p.id===id)).filter(Boolean);
+ if(free.length===2){mode='fill';[A,B]=free}else A=free[0]||null;draw()
+}
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3800)}
+// Search endpoints in both directions. Only join halves that agree in position and tangent.
+function solve(start,goal){
+ let fixed=straights.filter(k=>k!=='S78'&&k!=='S60'),options=[...fixed,...curves.filter(k=>C[k].r>=cfg.rmin)];
+ let answers=[],seen=new Set(),best=Infinity,nearest=null;
+ const reverse=k=>C[k].r?k.slice(0,-1)+(k.endsWith('L')?'R':'L'):k;
+ function advance(p,k){let q=C[k].geo.ports[1];return at(p,q.x,q.y,q.a)}
+ function available(p){return gs.some(g=>g.uid===p.uid&&C[g.k].n===4&&p.i===1)?['S60',...options]:options}
+ function halves(p,max){
+  let list=[[{p,ks:[]}]];
+  for(let n=1;n<=max;n++){
+   let layer=[],dup=new Set();
+   for(let t of list[n-1])for(let k of (n===1?available(p):options)){
+    let q=advance(t.p,k);
+    let key=[Math.round(q.x*10000),Math.round(q.y*10000),Math.round(q.a*10000)].join();
+    if(dup.has(key))continue;dup.add(key);layer.push({p:q,ks:t.ks.concat(k)})
+   }
+   list.push(layer)
+  }return list
+ }
+ const left=halves(start,3),right=halves(goal,2);
+ function consider(u,v,l,err){
+  if(err<best){best=err;nearest=[u,v,l]}
+  if(err<=cfg.tol+.000001)accept(u,v,l)
+ }
+ function accept(u,v,l){
+  let ks=u.ks.concat(l?['S78']:[],v.ks.map(reverse).reverse()),hash=ks.join();
+  if(seen.has(hash))return;seen.add(hash);
+  let cur=start,items=[],id=nextId();
+  for(let k of ks){let o=piece(k,cur,0,k==='S78'?l:undefined,id++);items.push(o);cur=k==='S78'?at(cur,l):advance(cur,k)}
+  let err=dist(cur,goal);
+  if(Math.abs(norm(cur.a-goal.a-180))>.0001||err>12.000001)return;
+  let why=validNew(items);
+  if(!why&&err>cfg.tol+.000001)why='De aansluiting bij B wijkt '+fmt(err,3)+' mm af.';
+  let score=(why?5000:0)+err*100+ks.length+(l ? .8 : 0)+ks.filter(k=>C[k].r).length*.1;
+  if(ks.every(k=>!C[k].r)){
+   let group=ks.slice().sort().join();
+   let same=answers.findIndex(t=>t.items.map(o=>o.k).sort().join()===group);
+   if(same!==-1){if(answers[same].score<=score)return;answers.splice(same,1)}
+  }
+  answers.push({items,err,score,why});answers.sort((a,b)=>a.score-b.score);answers.length=Math.min(answers.length,6)
+ }
+ for(let n=1;n<=5;n++){
+  let h=Math.ceil(n/2),r=n-h,map=new Map(),key=(x,y,a)=>[x,y,Math.round(norm(a)*10000)].join();
+  for(let v of right[r]){let p=v.p,K=key(Math.floor(p.x/12),Math.floor(p.y/12),p.a+180);if(!map.has(K))map.set(K,[]);map.get(K).push(v)}
+  for(let u of left[h]){
+   let p=u.p;
+   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+    let list=map.get(key(Math.floor(p.x/12)+i,Math.floor(p.y/12)+j,p.a));if(!list)continue;
+    for(let v of list){consider(u,v,undefined,dist(p,v.p))}
+   }
+  }
+  if(answers.length>=3&&!answers[0].why&&answers[0].err<.00001)break
+ }
+ if(cfg.slide&&(!answers.length||answers[0].why||answers[0].err>.00001||answers[0].items.length>1)){
+  for(let a=0;a<=3;a++)for(let b=0;b<=2&&a+b<=4;b++){
+   if(a+b>3&&answers.some(t=>!t.why&&t.err<.00001))continue;
+   let buckets={};
+   for(let v of right[b]){let key=Math.round(norm(v.p.a+180)*1000);(buckets[key]??=[]).push(v)}
+   for(let u of left[a]){
+    let p=u.p,c=Math.cos(p.a*rad),s=Math.sin(p.a*rad);
+    for(let v of buckets[Math.round(norm(p.a)*1000)]||[]){
+     let dx=v.p.x-p.x,dy=v.p.y-p.y,L=Math.min(108,Math.max(78,c*dx+s*dy)),err=Math.hypot(dx-L*c,dy-L*s);
+     consider(u,v,L,err)
+    }
+   }
+  }
+ }
+ if(!answers.length&&nearest&&best<=12)accept(...nearest);
+ return {answers,best}
+}
+function search(){
+ if(!A||!B||busy)return;busy=true;failed='';let id=++seq;draw();
+ setTimeout(()=>{if(id!==seq)return;
+ try{
+ let r=solve(A,B);proposals=r.answers;index=0;
+ if(!proposals.length)failed='Kies zelf een railstuk om vanaf A verder te bouwen.'+(r.best<10?' Kleinste gevonden afwijking '+fmt(r.best)+' mm.':'')
+ }catch(e){failed='De berekening is afgebroken.';console.error(e)}
+ busy=false;draw()},35)
+}
+function acceptProposal(){let t=proposals[index];if(!t)return;change(()=>plan.items.push(...t.items));draw();notifyEdit(new Set(t.items.map(o=>o.uid)),'Geplaatst','Geplaatst · afwijking '+fmt(t.err,3)+' mm')}
+
+// Display
+function miniature(k){
+ let c=C[k],d=c.d<0?-1:1,y=22-d*7,h=22+d*9;
+ let paths=c.n?['M5 '+y+'H107','M5 '+y+' Q56 '+y+' 107 '+h]:c.x?['M5 22H107','M5 '+(22-d*15)+'L107 '+(22+d*15)]:c.link?['M5 10H107','M5 34H107',...(c.link===2||c.link===-1?['M8 34C52 34 60 10 104 10']:[]),...(c.link>0?['M8 10C52 10 60 34 104 34']:[])]:c.r?['M5 '+y+' Q75 '+y+' 107 '+(22+d*(Math.abs(c.d)>15?17:9))]:['M'+(50-Math.min(47,15+c.l*.15))+' 22H'+(62+Math.min(47,15+c.l*.15))];
+ let strokes=(w,color,dash='')=>paths.map((p,i)=>'<path d="'+p+'" fill="none" stroke="'+(i&&color==='#354e64'?'#176acd':color)+'" stroke-width="'+w+'" '+dash+'/>').join('');
+ return '<svg viewBox="0 0 112 44">'+strokes(12,'#dce4e9')+strokes(10,'#8ea3b3','stroke-dasharray="2 4"')+strokes(7,'#354e64')+strokes(3.6,'#f5f8fa')+'</svg>'
+}
+function catalog(){
+ $('tabs').innerHTML=['Wissels','Recht','Bogen'].map((x,i)=>'<button class="'+(i===tab?'active':'')+'" data-tab="'+i+'">'+x+'</button>').join('');
+ let groups=[[['Wissels · 15°',switches],['Kruisingen · 186 mm',crossings],['Overloopwissels',links]],[['Rechte rails · mm',straights.slice(0,5)],['Passtukken · mm',straights.slice(5,9)],['Speciale rails',straights.slice(9)]],[...[15,30,45].map(d=>['Bogen · '+d+'°',curves.filter(k=>Math.abs(C[k].d)===d)])]][tab];
+ $('catalog').innerHTML=groups.map(([name,ks])=>'<div class="sub">'+name+'</div><div class="cards">'+ks.map(k=>{
+  let c=C[k];return '<button class="part" data-key="'+k+'" title="'+c.name+' · '+c.num+(c.n?' · '+c.l+' mm · R'+c.r:k==='S78'?' · 78–108 mm':'')+'">'+miniature(k)+'<b>'+c.name+'</b><small>'+c.num+(c.n?' · R'+c.r:c.link?' · '+c.l:k==='S78'?' · 78–108':'')+'</small></button>'
+ }).join('')+'</div>').join('');$('shelf').hidden=tab!==0;$('catalog').scrollTop=0;
+ document.querySelectorAll('.part').forEach(b=>{
+  let k=b.dataset.key;b.onclick=()=>choosePart(k);
+  b.onmouseenter=()=>{if(!orienting()&&A&&!busy&&k!=='S78'){hover=candidate(k);draw()}};
+  b.onmouseleave=()=>{if(!orienting()&&hover&&mode!=='start'){hover=null;draw()}};
+  b.onfocus=b.onmouseenter;b.onblur=b.onmouseleave
+ })
+}
+$('tabs').onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;catalog()}};
+$('port').onchange=()=>{
+ if(orienting()){let i=+$('port').value;setPoint(i<hover.g.ports.length?i:0);$('port').blur();return}
+ $('portNote').textContent=['Kruising en overloop · links op het eerste spoor.','Kruising en overloop · rechts op het rechte spoor.','Kruising en overloop · links op het tweede spoor.','Alleen kruising of overloop · rechts op het tweede spoor.'][+$('port').value]};
+const screen=p=>pos((p.x-view.x)*view.z+W/2,(p.y-view.y)*view.z+H/2),world=(x,y)=>pos((x-W/2)/view.z+view.x,(y-H/2)/view.z+view.y);
+function home(){
+ if(!plan.east||gs.some(outside)){fit();return}
+ W=surface.clientWidth;H=surface.clientHeight;
+ let z=Math.max(.08,Math.min((W-66)/1910,Math.max(70,H-197)/657));
+ view={x:2840,y:484+54/z,z};draw()
+}
+function loadEast(adjust=false){
+ cfg.labels=true;change(()=>plan=valkenau(adjust));closeModal();home()
+}
+function fit(rails=false){
+ W=surface.clientWidth;H=surface.clientHeight;
+ let x=0,y=0,w=plan.w,h=plan.h;
+ if(!rails&&gs.some(outside)){x=Math.min(0,...gs.map(g=>g.minX));y=Math.min(0,...gs.map(g=>g.minY));w=Math.max(plan.w,...gs.map(g=>g.maxX))-x;h=Math.max(plan.h,...gs.map(g=>g.maxY))-y}
+ if(rails&&gs.length){x=Math.min(...gs.map(g=>g.minX));y=Math.min(...gs.map(g=>g.minY));w=Math.max(...gs.map(g=>g.maxX))-x;h=Math.max(...gs.map(g=>g.maxY))-y}
+ let z=Math.max(.03,Math.min(4,(W-78)/w,(H-(rails?218:80))/Math.max(1,h)));view={x:x+w/2,y:y+h/2+(rails?55:8)/z,z};draw()
+}
+function zoom(f,x=W/2,y=H/2){let p=world(x,y);view.z=Math.max(.035,Math.min(12,view.z*f));let q=world(x,y);view.x+=p.x-q.x;view.y+=p.y-q.y;paint()}
+function reveal(p){let q=screen(p);if(q.x<36||q.x>W-36||q.y<36||q.y>H-170){view.x=p.x;view.y=p.y+45/view.z}}
+function paint(){
+ let z=view.z,b=screen(O),w=plan.w*z,h=plan.h*z,step=[1,2,5,10,20,25,50,100,200,500,1000,2000,5000].find(n=>n*z>=74)||5000,N=step*z,m=N/5;
+ $('pct').textContent=Math.round(z*100)+'%';$('scale').innerHTML='<span>'+step+' mm</span>';$('scale').style.width=N+'px';
+ let s='<defs><pattern id="grid" patternUnits="userSpaceOnUse" x="'+b.x+'" y="'+b.y+'" width="'+N+'" height="'+N+'"><path d="'+[1,2,3,4].map(i=>'M0 '+i*m+'H'+N+'M'+i*m+' 0V'+N).join('')+'" stroke="#e9eef2" stroke-width=".8"/><path d="M0 '+N+'V0H'+N+'" fill="none" stroke="#d5e1e9" stroke-width="1.8"/></pattern></defs>';
+ const line=(x,y,X,Y,c,width=1,more='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+width+'" '+more+'/>',
+ circ=(p,r,fill,stroke,sw=1)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>',
+ txt=(x,y,t,size=12,c='#577287',weight=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="'+weight+'" fill="'+c+'">'+t+'</text>',
+ rect=(x,y,w,h,fill,stroke,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+ function polygon(points,fill,stroke){
+ let coords=points.map(([x,y])=>{let q=screen(pos(x,y));return q.x+','+q.y}).join(' ');
+ return '<polygon points="'+coords+'" fill="'+fill+'" stroke="'+stroke+'"/>'
+ }
+ if(plan.east){
+  s+=polygon(edge,'#fcfdfe','#90a9b7');if(cfg.grid)s+=polygon(edge,'url(#grid)','#90a9b7');
+  for(let p of platforms)s+=polygon(p,'#ffe1a6','#d1a04b');
+ }else{
+  s+=rect(b.x,b.y,w,h,'#fcfdfe','#bacbd6');if(cfg.grid)s+=rect(b.x,b.y,w,h,'url(#grid)','#bdcfda');
+ }
+ let top=Math.max(13,b.y-14),left=Math.max(17,b.x-19);
+ if(cfg.grid){
+  for(let i=0;i<=plan.w;i+=step){let x=b.x+i*z;if(x<20||x>W-10)continue;s+=txt(x,top,i,12)+line(x,top+8,x,top+12,'#9aaebb')}
+  for(let i=step;i<=plan.h;i+=step){let y=b.y+i*z;if(y<27||y>H-12)continue;s+=txt(left,y,i,12)+line(left+13,y,left+17,y,'#9aaebb')}
+ }
+ let ghost=hover?.g?[hover.g]:proposals[index]?.items.map(geom)||[],extra=new Set(ghost),bad=new Set(issues.flatMap(v=>v.ids)),all=[...gs,...ghost],labels=[],hits='',details='';
+ if(A&&B&&!hover){
+  let a=screen(A),e=screen(B);s+=line(a.x,a.y,e.x,e.y,'#2172d9',2,'stroke-dasharray="6 5"')
+ }
+ function pathD(path,shift=0){return path.map((p,i)=>{let q=screen(shift?at(p,0,shift):p);return (i?'L':'M')+q.x.toFixed(2)+' '+q.y.toFixed(2)}).join('')}
+ let layers=['','','','','',''];
+ for(let g of all){
+  let isGhost=extra.has(g),err=isGhost?(hover?hover.why:proposals[index]?.why):bad.has(g.uid),selected=sel===g.uid&&!isGhost,active=selected||isGhost;
+  let col=err?'#cf4035':isGhost?'#00866e':selected?'#0b68dc':'#273e52',bed=err?'#ffe6e3':isGhost?'#c6f2e3':selected?'#c9e3ff':'#d9e1e6';
+  let tint={blue:['#305da8','#d4e2fa'],orange:['#a44a17','#ffddbc'],green:['#00796b','#bce6df'],pink:['#a32461','#f5d0e1'],purple:['#735399','#e3dcf0']}[g.route];
+  if(!active&&!err&&tint)[col,bed]=tint;
+  let branchTint={W4:'orange',W5:'main',W8:'pink',W9:'pink',W7:'orange',W6:'blue'}[g.ref];
+  for(let path of g.paths){
+   if(g.ref&&branchTint&&!active&&!err){
+    const color={orange:['#a44a17','#ffddbc'],blue:['#305da8','#d4e2fa'],pink:['#a32461','#f5d0e1'],main:['#273e52','#d9e1e6']};
+    let straight=['W4','W5','W6','W9'].includes(g.ref);
+    [col,bed]=((path===g.paths[0])===straight)?color[branchTint]:tint
+   }
+   let d=pathD(path),stroke=(d,c,n,more='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+n+'" '+more+'/>';
+   layers[0]+=stroke(d,active||err?col:'#b8c6cf',Math.max(4,25*z)+(active?2:0));
+   layers[1]+=stroke(d,bed,Math.max(3,23.2*z));
+   if(z>.38)layers[2]+=stroke(d,active?col:'#8496a3',18*z,'opacity=".85" stroke-dasharray="'+(2.6*z)+' '+(3.8*z)+'"');
+   layers[3]+=stroke(pathD(path,-4.5)+pathD(path,4.5),col,Math.max(1.15,1.85*z));
+   if(!isGhost)hits+=stroke(d,'transparent',Math.max(12,20*z),'data-part="'+g.uid+'" pointer-events="stroke"')
+  }
+  for(let p of g.ports){
+   let u=screen(at(p,0,-11.7)),v=screen(at(p,0,11.7));layers[4]+=line(u.x,u.y,v.x,v.y,active?col:'#647989',Math.max(.8,z*1.1))
+  }
+  let c=C[g.k];
+  if(!isGhost&&cfg.labels&&g.ref&&z>=.26){
+   let t=screen(at(g,c.x?93:49)),[dx,dy]={W1:[-26,-84],W2:[36,-64],W3:[-31,-91],W4:[-35,76],W5:[-32,-81],W6:[37,-67],W7:[-18,110],W8:[-35,72],W9:[28,95],K:[-15,-102]}[g.ref];
+   let f=Math.min(1.55,Math.max(.69,z*1.5)),x=t.x+dx*f,y=t.y+dy*f,c0=err?'#b33023':selected?'#1263d6':'#20455b';
+   details+=line(t.x,t.y,x,y,c0,1.2)+circ(t,2.4,'#fff',c0,1.4)+rect(x-17,y-11,34,22,c0,c0,5)+txt(x,y,g.ref,13,'#fff',650);
+   hits+='<rect x="'+(x-17)+'" y="'+(y-11)+'" width="34" height="22" fill="transparent" data-part="'+g.uid+'"><title>'+g.ref+' · '+g.k+' · '+c.num+'</title></rect>';
+  }else if(!isGhost&&cfg.labels&&(z>.48&&(c.n||c.x||c.link)||z>=1.25||selected)){
+   let path=g.paths[0],p=path.length===2?at(path[0],(c.l===undefined?dist(...path):g.len||c.l)*(c.n?.32:.5)):path[Math.floor(path.length/2)],q=screen(p),side=c.n&&c.d<0?1:-1,
+    str=g.k==='S78'?'S'+fmt(g.len):g.k,labelW=13+str.length*7.1;
+   if(c.n||c.x||c.link||dist(screen(path[0]),screen(path.at(-1)))>labelW+6){
+    if(c.x)q=screen(at(path[0],c.l*.22));
+    let y=q.y+(c.n?side*(13*z+12)*Math.cos(g.a*rad):0);
+    let clear=()=>labels.every(v=>Math.abs(v.x-q.x)>(v.w+labelW)/2+3||Math.abs(v.y-y)>21);
+    if(c.n&&!clear())y=q.y-(y-q.y);
+    if(clear()){
+     labels.push({x:q.x,y,w:labelW});
+     if(c.n)details+=line(q.x,q.y,q.x,y,'#8196a4');
+     details+=rect(q.x-labelW/2,y-10,labelW,20,selected?'#0b63d4':'#fff',selected?'#0b63d4':'#c2d0d9',5)+txt(q.x,y,str,12,selected?'#fff':'#28485e',600)
+    }
+   }
+  }
+ }
+ if(plan.east&&cfg.labels&&z>.3){
+  for(let [p,q] of joins)if(dist(p,q)>.35){
+   let a=screen(p),x=a.x-23,y=a.y+Math.min(132,93*z+46);
+   details+=line(a.x,a.y,x,y,'#995100')+circ(a,4,'white','#c57b09',2)+rect(x-34,y-10,68,20,'#fff4d8','#e4b871',5)+txt(x,y,fmt(dist(p,q))+' mm',12,'#924710',600)
+  }
+ }
+ s+=layers.join('')+'<g pointer-events="none">'+details+'</g>'+hits;
+ if(A&&B&&!ghost.length){
+  let a=screen(A),e=screen(B),mx=(a.x+e.x)/2,my=(a.y+e.y)/2,str=fmt(dist(A,B))+' mm',width=str.length*7.4+14;
+  if(dist(a,e)>width+36)s+=rect(mx-width/2,my-11,width,22,'#e8f2ff','#bad6fb',6)+txt(mx,my,str,13,'#0759bd',600)
+ }
+ for(let p of [...openEnds,...(anchor?[anchor]:[])].sort((p,q)=>Number(p===A||p===B)-Number(q===A||q===B))){
+  let v=screen(p),on=p===A||p===B,r=on?11:Math.min(8.5,Math.max(5,11*z)),c='#1465cf';
+  s+='<g data-end="'+p.id+'"><title>'+fmt(p.x)+' / '+fmt(p.y)+' mm · '+fmt(p.a)+'°</title>'+circ(v,r+4,on?'#2476dd25':'transparent','none')+circ(v,r,on?c:'#fff',on?'#fff':c,1.8);
+  if(on&&mode==='fill')s+=txt(v.x,v.y,p===A?'A':'B',12,'white',700);
+  else s+=line(v.x-r*.48,v.y,v.x+r*.48,v.y,on?'white':c,1.8)+line(v.x,v.y-r*.48,v.x,v.y+r*.48,on?'white':c,1.8);
+  s+='</g>'
+ }
+ if(orienting()){
+  let center=screen(A);
+  for(let q of hover.g.ports){
+   let atJoint=q.i===hover.i,v=screen(q),dx=0,dy=0;
+   if(!atJoint){
+    // Separate handles for the two closely spaced exits at low zoom.
+    let matePort=hover.g.ports.find(other=>other.i!==q.i&&dist(other,q)*z<31);
+    if(matePort){
+     let other=screen(matePort),d=dist(other,v)||1,offset=(31-d)/(matePort.i===hover.i?1:2);
+     dx=(v.x-other.x)*offset/d;dy=(v.y-other.y)*offset/d
+    }
+    if(dx||dy)s+=line(v.x,v.y,v.x+dx,v.y+dy,'#285681',1.5)
+   }
+   let m=atJoint?center:pos(v.x+dx,v.y+dy),color=atJoint?'#0658c4':'#27475e';
+   s+='<g data-point="'+q.i+'"><title>'+portNames(hover.k)[q.i]+'</title>'+circ(m,14,'transparent','none')+circ(m,11,atJoint?color:'#fff',atJoint?'#fff':color,2)+txt(m.x,m.y,q.i+1,13,atJoint?'white':color,700)+'</g>'
+  }
+ }
+ plot.innerHTML=s;plot.classList.toggle('place',mode==='start')
+}
+function action(id,label,icon='',cls=''){return '<button id="'+id+'" class="'+cls+'">'+(icon?ico(icon,17):'')+label+'</button>'}
+function drawPicker(){
+ let {k,i,why}=hover,labels=portNames(k),info=$('info');
+ let choices=labels.map((s,j)=>'<button data-pick="'+j+'" aria-pressed="'+(j===i)+'" class="'+(j===i?'on':'')+'">'+(C[k].n?(j+1)+' · ':'')+s+'</button>').join('');
+ let msg=why||'Het blauwe punt blijft op zijn plek. Kies een nummer of druk op R.';
+ info.innerHTML='<div class="spread"><div class="heading">'+k+' <span class="longName">· '+C[k].name+'</span></div><div class="controls">'+
+  '<button id="cyclePoint" title="Volgend aansluitpunt (R)">Volgend punt <kbd>R</kbd></button>'+
+  action('putSwitch',why?'Toch plaatsen':'Plaatsen','check','primary')+
+  '<button class="plain icon" id="stopSwitch" aria-label="Annuleren" title="Annuleren (Esc)">'+ico('close',17)+'</button></div></div>'+
+  '<div class="choices" role="group" aria-label="Aansluitpunt">'+choices+'</div>'+
+  '<div class="notice '+(why?'bad':'muted')+'">'+esc(msg)+'</div>';
+}
+function draw(){
+ $('title').innerHTML='<span>'+esc(plan.name)+'</span>'+ico('edit',15);
+ $('board').innerHTML=ico('ruler',16)+fmt(plan.w)+' × '+fmt(plan.h)+' mm';
+ $('count').textContent=gs.length+' railstuk'+(gs.length===1?'':'ken');$('ends').textContent=openEnds.length+' open uiteinden';
+ let status=$('status');status.className='plain '+(issues.length?'bad':residual>.0001?'warn':'ok');status.innerHTML='<i class="dot"></i>'+(issues.length?issues.length+' aandachtspunt'+(issues.length===1?'':'en'):residual>.0001?'Naad '+fmt(residual,3)+' mm':'Geen conflicten');
+ $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;$('del').disabled=sel===null;
+ for(let [id,m] of [['pointer','pick'],['fill','fill'],['start','start']])$(id).classList.toggle('on',mode===m);
+ let title='',desc='',buttons='',cancel=action('cancel','','close','plain icon'),t=proposals[index],g=gs.find(g=>g.uid===sel);
+ $('info').classList.toggle('orient',orienting());
+ document.querySelectorAll('.part').forEach(b=>b.classList.toggle('chosen',orienting()&&b.dataset.key===hover.k));
+ if(orienting()){drawPicker();paint();return}
+ if(mode==='start'){
+  title=hover?.k?'Kies een startpunt voor '+C[hover.k].name:'Klik op de plaat voor een startpunt';desc='Daarna kun je de positie en richting precies instellen.';buttons=action('manual','Coördinaten')+cancel
+ }else if(hover&&A){
+  title=C[hover.k].name+(B?' vanaf A':'')+(hover.g.ports.length>2?' · klik om een aansluitpunt te kiezen':hover.why?' · klik om toch te plaatsen':'');
+  desc=hover.why||(hover.g.ports.length>2?'Kies daarna het aansluitpunt met de knop of de R-toets.':hover.fallback?'Drie aansluitingen. Je koppelt dit wissel aan het begin.':'Klik op het railstuk om het te plaatsen.')
+ }else if(mode==='fill'){
+  if(!A||!B){title=A?'Kies het tweede uiteinde B':'Kies het eerste uiteinde A';desc='Klik op een blauw plusje bij een vrij uiteinde.';buttons=cancel}
+  else if(busy){title='Combinaties zoeken…';buttons=cancel}
+  else if(t){
+   title=t.items.map(o=>o.k==='S78'?'S78 ('+fmt(o.len)+' mm)':o.k).join(' + ');
+   desc='Voorstel '+(index+1)+' van '+proposals.length+' · afwijking '+fmt(t.err,3)+' mm'+(t.why?' · '+t.why:'');
+   buttons=(proposals.length>1?action('next','Volgende'):'')+action('accept',t.why?'Toch plaatsen':'Plaatsen','check','primary')+cancel
+  }else{
+   title=failed?'Geen passende verbinding':'Opening van '+fmt(dist(A,B))+' mm';
+   desc=failed||'Hoekverschil '+fmt(Math.abs(norm(A.a-B.a-180)))+'° · maximaal 5 railstukken';
+   buttons=action('search','Zoek oplossing','wand','primary')+cancel
+  }
+ }else if(A){
+  title=anchor?'Startpunt':(g?g.k+' geplaatst':'Open uiteinde');
+  desc='X '+fmt(A.x)+' · Y '+fmt(A.y)+' mm · '+fmt(A.a)+'°';
+  if(gs.some(g=>g.uid===A.uid&&C[g.k].n===4&&A.i===1))desc+=' · gebruik S60';
+  buttons=action('choose','Kies railstuk','rails','primary')+(anchor?action('manual','Wijzig'):action('join','Verbinden'))+cancel
+ }else if(g){
+  let c=C[g.k];title=(g.ref?g.ref+' · ':'')+c.name+' · '+c.num;desc='X '+fmt(g.x)+' · Y '+fmt(g.y)+' mm · '+fmt(g.a)+'°'+(g.len?' · '+fmt(g.len)+' mm':'');
+  let localIssues=issues.filter(i=>i.ids.includes(g.uid));
+  if(localIssues.length)desc+=' · '+localIssues[0].msg;
+  buttons=(localIssues.length?action('details','Controle'):'')+action('move','Verplaatsen')+action('remove','Verwijder','bin')+cancel
+ }else if(plan.east){
+  title=plan.original?(plan.adjust?'Pasvariant · W7, W8 en W9 ongewijzigd':'Wisselstraat oost · W1 t/m W9'):'Wisselstraat oost · eigen bewerking';
+  desc=plan.original?(plan.adjust?'Bekijk de wijzigingen via Controle.':'Twee open naden van 5,25 mm bij W3 en W6.'):'Klik op een wissel of een vrij uiteinde.';
+  buttons=action('details','Controle')+(plan.original?action(plan.adjust?'pdfPlan':'alternate',plan.adjust?'PDF-stand':'Pasvariant','','primary'):'');
+ }else{
+  title=gs.length?'Kies een open uiteinde':'Begin je wisselstraat';desc=gs.length?'Klik op een blauw plusje en kies een railstuk.':'Klik op de plaat of voer een startpunt in.';buttons=gs.length?action('startNew','Los spoor','pin'):action('manual','Startpunt','pin','primary')
+ }
+ $('info').innerHTML='<div class="desc"><b>'+esc(title)+'</b><div class="'+(hover?.why||(!hover&&t?.why)||failed?'bad':t||hover?.g?'ok':'')+'">'+esc(desc)+'</div></div><div class="row">'+buttons+'</div>';
+ if($('cancel'))$('cancel').ariaLabel='Annuleren';
+ paint()
+}
+
+function selectEnd(p){
+ if(!p)return;
+ if(orienting()){
+  let k=hover.k,i=hover.i;anchor=p===anchor?anchor:null;A=p;choosePart(k);setPoint(i);return
+ }
+ if(mode==='fill'&&!B){
+  let old=A;reset('fill');
+  if(!old||old===p)A=p;else{A=old;B=p}
+ }else{let isStart=p===anchor;reset();A=p;if(isStart)anchor=p}
+ draw()
+}
+function startTool(){reset('start');draw()}
+function fillTool(){let p=anchor||B?null:A;reset('fill');A=p;draw()}
+function cancel(){reset();draw()}
+function choose(){if(innerWidth<=890)$('side').classList.add('show');else{$('catalog').scrollTo(0,0);$('catalog').animate([{background:'#d8ebff'},{background:'#fff'}],{duration:850});toast('Kies links een railstuk. Beweeg erover voor een voorbeeld.')}}
+function pointer(e){let r=plot.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+let drag=null, touches=new Map(),pinch=0;
+plot.onpointerdown=e=>{
+ if(e.button!==0&&e.button!==1)return;let p=pointer(e);touches.set(e.pointerId,p);plot.setPointerCapture(e.pointerId);
+ if(touches.size===2){drag=null;pinch=dist(...touches.values());return}
+ drag={p,v:{...view},moved:false,point:e.target.closest('[data-point]')?.dataset.point,id:e.target.closest('[data-end]')?.dataset.end,part:e.target.closest('[data-part]')?.dataset.part}
+};
+plot.onpointermove=e=>{
+ let p=pointer(e),v=world(p.x,p.y);$('xy').textContent='X '+fmt(v.x,1)+'   Y '+fmt(v.y,1)+' mm';
+ if(touches.has(e.pointerId))touches.set(e.pointerId,p);
+ if(touches.size===2){let [a,b]=touches.values(),d=dist(a,b);if(d>0&&pinch)zoom(d/pinch,(a.x+b.x)/2,(a.y+b.y)/2);pinch=d;return}
+ if(!drag)return;
+ if(dist(drag.p,p)>4)drag.moved=true;
+ if(drag.moved){plot.classList.add('dragging');view.x=drag.v.x-(p.x-drag.p.x)/view.z;view.y=drag.v.y-(p.y-drag.p.y)/view.z;paint()}
+};
+plot.onpointerup=e=>{
+ touches.delete(e.pointerId);plot.classList.remove('dragging');let d=drag;drag=null;if(!d||d.moved)return;
+ let p=world(d.p.x,d.p.y);
+ if(orienting()){
+  if(d.point!=null){if(+d.point===hover.i)cyclePoint();else setPoint(+d.point)}
+  else if(d.id)selectEnd(openEnds.find(q=>q.id===d.id)||anchor);
+  else stopSwitch();
+  return
+ }
+ if(mode==='start'&&d.id&&hover?.k){let k=hover.k;selectEnd(openEnds.find(q=>q.id===d.id));choosePart(k)}
+ else if(mode==='start')startDialog(p,hover?.k);
+ else if(d.id)selectEnd(openEnds.find(p=>p.id===d.id)||anchor);
+ else if(!gs.length)startDialog(p,hover?.k);
+ else if(d.part){reset();sel=+d.part;draw()}
+ else if(mode!=='fill'||B)cancel()
+};
+plot.onpointercancel=e=>{touches.delete(e.pointerId);drag=null};
+plot.onwheel=e=>{e.preventDefault();let p=pointer(e);zoom(Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*.0025),p.x,p.y)};
+function numInput(id,label,v,min,max,step='any'){return '<label>'+label+'<input type="number" required id="'+id+'" value="'+v+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>'}
+const modal=$('modal'),closeModal=()=>modal.close();
+function dialog(title,html,fn,ok='Toepassen',extra=''){
+ modal.innerHTML='<form id="form"><div class="spread"><h2>'+esc(title)+'</h2><button type="button" id="dismiss" class="plain icon" title="Sluiten">'+ico('close')+'</button></div>'+html+'<div class="bad" id="error"></div><div class="actions">'+extra+'<button class="primary" type="submit">'+(fn?ok:'Sluiten')+'</button></div></form>';
+ $('dismiss').onclick=closeModal;$('form').onsubmit=e=>{e.preventDefault();if(fn)fn();else closeModal()};modal.showModal()
+}
+function positionInputs(p){
+ return '<div class="row">'+numInput('px','X in mm',+p.x.toFixed(6),-1000000,1000000)+numInput('py','Y in mm',+p.y.toFixed(6),-1000000,1000000)+'</div>'+numInput('angle','Richting in graden',p.a,-360,360)+'<p>Vanaf de linkerbovenhoek. 0° is naar rechts, 90° naar beneden en 180° naar links.</p>'
+}
+const readPos=()=>pos(+$('px').value,+$('py').value,norm(+$('angle').value));
+function startDialog(p=anchor||pos(Math.round(plan.w*.1),plan.h/2),k){
+ if(!anchor)p=pos(Math.round(p.x),Math.round(p.y));
+ dialog('Startpunt',positionInputs(p),()=>{
+  let q=readPos();reset();anchor=A={...q,id:'o'};closeModal();reveal(A);draw();if(k)choosePart(k)
+ },'Hier beginnen')
+}
+function moveDialog(){
+ let g=gs.find(g=>g.uid===sel);if(!g)return;
+ let group=new Set([sel]);for(let changed=true;changed;){changed=false;for(let [p,q] of joins)if(group.has(p.uid)!==group.has(q.uid)){group.add(p.uid);group.add(q.uid);changed=true}}
+ dialog('Spoor verplaatsen','<p>De positie geldt voor het begin van '+g.k+'.</p>'+positionInputs(g)+(group.size>1?'<label><input type="checkbox" id="group" '+(issues.some(v=>v.ids.includes(g.uid))?'':'checked')+'> Alle '+group.size+' gekoppelde stukken meenemen</label>':'')+(g.k==='S78'?numInput('len','Lengte schuifrail in mm',g.len,78,108):''),()=>{
+  let target=readPos(),angle=target.a-g.a,ids=$('group')?.checked?group:new Set([g.uid]);
+  let moved=plan.items.filter(o=>ids.has(o.uid)).map(o=>({...o,...at({...target,a:angle},o.x-g.x,o.y-g.y,o.a),...(o.uid===g.uid&&o.k==='S78'?{len:+$('len').value}:{})}));
+  change(()=>{plan.items=plan.items.filter(o=>!ids.has(o.uid)).concat(moved)});sel=g.uid;closeModal();reveal(target);draw();notifyEdit(ids,'Verplaatst')
+ })
+}
+function planDialog(fresh=false){
+ let w=fresh?1500:plan.w,h=fresh?600:plan.h;
+ dialog(fresh?'Nieuw sporenplan':'Naam en afmetingen','<label>Naam<input required id="name" maxlength="60" value="'+esc(fresh?'Wisselstraat Oost':plan.name)+'"></label><label>Formaat<select id="preset"><option value="">Eigen afmetingen</option><option value="1200">Proefplaat · 120 × 60 cm</option><option value="1500">Oost · 150 × 60 cm</option><option value="3800">Valkenau · 380 × 60 cm</option></select></label><div class="row">'+numInput('pw','Breedte in mm',w,100,20000)+numInput('ph','Diepte in mm',h,100,10000)+'</div>'+(fresh?'<p>Bewaar je huidige plan met Opslaan als je het later wilt heropenen.</p>':''),()=>{
+  let w=+$('pw').value,h=+$('ph').value,name=$('name').value.trim()||'Wisselstraat';
+  
+  change(()=>{plan={name,w,h,items:fresh?[]:plan.items,...(!fresh&&plan.east&&w===3800&&h===800?{east:true,adjust:plan.adjust,original:plan.original}:{})}},fresh?'start':'pick');closeModal();fit();if(!fresh&&gs.some(outside))toast('Plaat aangepast. De rails buiten de plaat staan in rood.')
+ },fresh?'Lege plaat':'Toepassen',fresh?'<button type="button" id="freshPDF">PDF-stand</button><button type="button" id="freshAlt">Pasvariant</button><button type="button" id="demo">Oefenplan</button>':'');
+ $('preset').onchange=()=>{if($('preset').value){$('pw').value=$('preset').value;$('ph').value=600}};
+ if(fresh){
+  $('freshPDF').onclick=()=>loadEast();$('freshAlt').onclick=()=>loadEast(true);
+ }
+ if(fresh)$('demo').onclick=()=>{change(()=>plan=demo());setExample();persist();closeModal();fit()}
+}
+function options(){
+ let check=(k,label)=>'<label><input id="'+k+'" type="checkbox" '+(cfg[k]?'checked':'')+'> '+label+'</label>';
+ dialog('Weergave en passing',check('labels','Toon railcodes')+check('grid','Toon raster en maatverdeling')+numInput('tol','Maximale afwijking per naad in mm',cfg.tol,0,1,.01)+'<p>Deze marge bepaalt wanneer twee uiteinden met dezelfde spoorrichting als verbonden tellen. Je kunt ook buiten de marge bouwen.</p><h3>Automatisch invullen</h3>'+check('slide','Gebruik ook de schuifrail van 78 tot 108 mm')+'<label>Kleinste boogstraal<select id="rmin">'+[216,249,282,315,348,381,481,718].map(r=>'<option '+(cfg.rmin===r?'selected':'')+' value="'+r+'">R'+r+'</option>').join('')+'</select></label>',()=>{
+  cfg={tol:+$('tol').value,labels:$('labels').checked,grid:$('grid').checked,slide:$('slide').checked,rmin:+$('rmin').value};
+  let a=A,b=B,m=mode,orig=anchor;reset();analyze();if(m==='pick'){anchor=orig;A=orig||openEnds.find(p=>p.id===a?.id)}if(m==='fill'){mode=m;A=openEnds.find(p=>p.id===a?.id);B=A?openEnds.find(p=>p.id===b?.id):null}
+  persist();closeModal();draw()
+ })
+}
+function help(){
+ dialog('Zo bouw je een wisselstraat','<h3>Valkenau opnieuw laden</h3><p>Kies Nieuw en vervolgens PDF-stand of Pasvariant. Met Controle bekijk je de afwijkingen. Klik op een wisselnummer om dat wissel te selecteren. De knop met het vizier brengt de wisselstraat weer in beeld.</p><h3>Zelf leggen</h3><p>Klik op een blauw plusje en daarna op een railstuk. Rood is een waarschuwing. Je kunt een rail altijd neerleggen, verplaatsen en opslaan. Klik onderaan op de aandachtspunten om een probleem terug te vinden. Na een correctie verdwijnt het rood vanzelf. Bij een rode rail verplaats je standaard alleen dat stuk. Vink de gekoppelde stukken aan als je ze wilt meenemen. Beweeg over een onderdeel voor een voorbeeld. Bij een wissel zie je eerst een voorbeeld. Kies 1 voor het begin, 2 voor de rechte tak of 3 voor de afbuigende tak. Klik op een nummer in de tekening of gebruik Volgend punt (R). Het gekozen punt blijft op de aansluiting. Met Plaatsen of Enter leg je het stuk vast. Esc annuleert. Bij een kruising of overloop zijn er vier punten. Gebruik bij nr. 4 op de rechte uitgang de S60 met de uitsparing aan de kant van de afbuiging.</p><h3>Een opening sluiten</h3><p>Kies Vul tussenstuk en klik op de twee plusjes. Met Zoek oplossing probeer je maximaal vijf rechte rails en bogen. Ook een schuifrail kan meedoen. Het zoeken is begrensd en kan een oplossing missen. Passende voorstellen komen eerst. De editor kan ook een rode combinatie voorstellen met een conflict of een afwijking tot 12 mm. Met Toch plaatsen voeg je die toe. Je kunt ook direct op een railstuk klikken om zelf door te bouwen vanaf A.</p><h3>Wijzigen</h3><p>Klik op een rail voor verplaatsen of verwijderen. Sleep de plaat en zoom met het muiswiel of twee vingers. F toont de hele plaat. Esc stopt een bewerking. Gebruik ⌘Z of Ctrl+Z om terug te gaan.</p><h3>Wat wordt gecontroleerd?</h3><p>De editor rekent in mm op één niveau met nominale spoorassen, cirkelbogen en een benaderde bedding van 25 mm. De rechte tak van nr. 4 is 126 mm. Bij X15 is de projectie 186 mm. Overloopwissels hebben vaste aansluitpunten op 33 mm en een schematische binnenboog.</p><p>De controle houdt geen rekening met de uitzwaai van rijtuigen, aandrijvingen, hoogte of elektrische isolatie. Controleer krappe wisselstraten met echte rails. Vrije uiteinden mogen open blijven.</p><h3>Bewaren</h3><p>De browser probeert het laatste plan en maximaal 30 eerdere stappen lokaal te bewaren. Gebruik Opslaan voor een eigen JSON-bestand. Met Openen laad je dat bestand weer in.</p><a href="https://unitrack.katomodels.com/pdf/N_TheUnitrackSystem2024.pdf" target="_blank" rel="noopener">Kato-maatblad</a> · <a href="https://katousa.com/wp-content/uploads/2025/12/N-plan-15-crossings.pdf" target="_blank" rel="noopener">Kruisingen 15°</a>')
+}
+function checks(){
+ let context=plan.east?'<h3>Valkenau · wisselstraat oost</h3><p>De PDF geeft spoorassen. Niet alle passtukken zijn gespecificeerd. De rechte stukken en schuifrails zijn waar nodig ingepast. De perrons zijn een visuele referentie.</p><p>In de PDF-stand blijven tussen W2 en W3 en tussen W6 en W7 na de S60 nog 5,25 mm open. Op beide plekken signaleert de editor ook mogelijke overlap van de afgeschuinde beddingen.</p><p>De pasvariant verschuift W1, W2, W4, W5 en K 10,51 mm langs het stationsspoor naar het zuidoosten. W3 en W6 schuiven 5,25 mm mee. De oostelijke keerbogen schuiven 2,72 en 1,36 mm naar het zuiden. W7, W8 en W9 blijven staan.</p><p>Controleer de twee S60-uitsparingen bij W8 en W9 en de naad van 0,39 mm met echte rails. De standaard rekenmarge is 0,5 mm.</p>':'';
+ dialog('Controle van het plan','<p>Rood markeert een aandachtspunt. Je kunt gewoon doorbouwen.</p><p>'+joins.length+' verbindingen · '+openEnds.length+' vrije uiteinden.<br>Rekenmarge per naad '+fmt(cfg.tol)+' mm · gemeten maximum '+fmt(residual,3)+' mm.</p>'+(issues.length?issues.map((v,i)=>'<p><button type="button" data-issue="'+i+'">Toon</button> '+esc(v.msg)+'</p>').join(''):'<p class="ok">Geen geometrische conflicten gevonden.</p>')+joins.filter(([p,q])=>dist(p,q)>.0001).map(([p,q])=>'<p>'+(gs.find(g=>g.uid===p.uid).ref||gs.find(g=>g.uid===p.uid).k)+' / '+(gs.find(g=>g.uid===q.uid).ref||gs.find(g=>g.uid===q.uid).k)+' · '+fmt(dist(p,q),3)+' mm bij X '+fmt(p.x)+' en Y '+fmt(p.y)+'.</p>').join('')+context+'<p>De controle benadert de railbedding in 2D. Controleer ook de vrije ruimte met je langste rijtuig.</p>');
+ modal.querySelectorAll('[data-issue]').forEach(b=>b.onclick=()=>{reset();sel=issues[b.dataset.issue].ids[0];let [g,h]=issues[b.dataset.issue].ids.map(id=>gs.find(g=>g.uid===id));closeModal();
+ if(h){let choices=g.ports.flatMap(p=>h.ports.map(q=>[p,q,dist(p,q)])).sort((a,b)=>a[2]-b[2]),[p,q,d]=choices[0];view={x:(p.x+q.x)/2,y:(p.y+q.y)/2+5,z:d<10?7:3}}else view={x:g.x,y:g.y,z:1.6};draw()})
+}
+function download(data,ext,mime){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=(plan.name.replace(/[^a-z0-9À-ž]+/gi,'-')||'sporenplan')+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function list(){
+ let count={};for(let g of gs){let k=C[g.k].r&&!C[g.k].n?g.k.slice(0,-1):g.k==='S78'?'S78 ('+fmt(g.len,3)+' mm)':g.k;
+ let row=count[k]??=[C[g.k].num,k,0];row[2]++}
+ let rows=Object.values(count).sort((a,b)=>a[0].localeCompare(b[0]));
+ dialog('Stuklijst · '+gs.length+' stuks','<table><thead><tr><th>Kato</th><th>Rail</th><th>Aantal</th></tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>Aantallen zijn losse stukken. Meegeleverde rails uit wisselsets en verpakkingsaantallen zijn niet verrekend.</p>',null,'','<button type="button" id="csv">Bewaar als CSV</button>');
+ $('csv').onclick=()=>download('\ufeffKato;Rail;Aantal\r\n'+rows.map(row=>row.join(';')).join('\r\n'),'csv','text/csv')
+}
+function clean(p){
+ if(!p||!Number.isFinite(p.w)||!Number.isFinite(p.h)||p.w<100||p.h<100||p.w>20000||p.h>10000||!Array.isArray(p.items)||p.items.length>3000||typeof p.name!=='string')throw Error('plan');
+ let used=new Set(),items=p.items.map(o=>{
+  if(!Object.hasOwn(C,o.k)||typeof o.k!=='string'||![o.x,o.y,o.a].every(Number.isFinite)||Math.abs(o.x)>1e8||Math.abs(o.y)>1e8||!Number.isSafeInteger(o.uid)||o.uid<1||o.uid>1e8||used.has(o.uid)||o.k==='S78'&&(!Number.isFinite(o.len)||o.len<78||o.len>108))throw Error('stuk');
+  used.add(o.uid);return {...(typeof o.ref==='string'&&/^(W[1-9]|K)$/.test(o.ref)?{ref:o.ref}:{}),...(['pink','green','blue','orange','purple','main'].includes(o.route)?{route:o.route}:{}),uid:o.uid,k:o.k,x:o.x,y:o.y,a:norm(o.a),...(o.k==='S78'?{len:o.len}:{})}
+ });return {name:p.name.slice(0,60),w:p.w,h:p.h,items,...(p.east===true&&p.w===3800&&p.h===800?{east:true,adjust:p.adjust===true,original:p.original===true}:{})}
+}
+$('load').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;e.target.value='';
+ try{if(f.size>2000000)throw Error('size');let doc=JSON.parse(await f.text());if(doc.format!=='KatoN-1')throw Error('version');let restored=clean(doc.plan);change(()=>plan=restored);home();toast('Plan geopend.')}catch{toast('Kies een geldig JSON-plan uit deze editor.')}
+};
+let commands={cyclePoint,putSwitch,stopSwitch,details:checks,pointer:cancel,cancel,start:startTool,startNew:startTool,fill:fillTool,join:fillTool,undo:()=>historyStep(undo,redo),redo:()=>historyStep(redo,undo),del:remove,remove,move:moveDialog,choose,manual:()=>startDialog(undefined,hover?.k),search,accept:acceptProposal,next:()=>{index=(index+1)%proposals.length;draw()},plus:()=>zoom(1.3),minus:()=>zoom(1/1.3),fit:()=>fit(),focus:()=>plan.east?home():fit(true),title:()=>planDialog(),board:()=>planDialog(),new:()=>planDialog(true),options,help,status:checks,list,open:()=>$('load').click(),save:()=>download(JSON.stringify({format:'KatoN-1',plan},null,2),'json','application/json'),show:()=>$('side').classList.toggle('show'),hide:()=>$('side').classList.remove('show')};
+document.addEventListener('click',e=>{
+ let pick=e.target.closest('[data-pick]');if(pick){setPoint(+pick.dataset.pick);return}
+ let id=e.target.closest('button')?.id;if(!e.target.closest('dialog')&&(id==='alternate'||id==='pdfPlan'))loadEast(id==='alternate');else if(id&&Object.hasOwn(commands,id))commands[id]()});
+document.addEventListener('keydown',e=>{
+ if(modal.open||['INPUT','SELECT'].includes(e.target.tagName))return;
+ let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey){
+  if(k==='z'||k==='y'){e.preventDefault();(k==='y'||e.shiftKey?commands.redo:commands.undo)()}
+  if(k==='s'){e.preventDefault();commands.save()}return
+ }
+ if(orienting()&&!e.altKey){
+  if(k==='r'||k==='enter'||k==='escape'||k==='delete'||k==='backspace'||/^[1-4]$/.test(k)){
+   e.preventDefault();if(e.repeat)return;
+   if(k==='r')cyclePoint();else if(k==='enter')putSwitch();else if(/^[1-4]$/.test(k))setPoint(+k-1);else stopSwitch();
+   return
+  }
+ }
+ if(k==='escape'){$('side').classList.remove('show');cancel()}if(k==='delete'||k==='backspace'){e.preventDefault();remove()}
+ if(k==='f')fit();if(k==='+'||k==='=')zoom(1.25);if(k==='-')zoom(.8)
+});
+try{let data=JSON.parse(localStorage.getItem(storage));plan=clean(data.plan);
+ if(Array.isArray(data.history))for(let h of data.history.slice(-30)){
+  try{undo.push(JSON.stringify(clean(JSON.parse(h))))}catch{}
+ }
+ if(data.cfg&&Number.isFinite(data.cfg.tol)&&data.cfg.tol>=0&&data.cfg.tol<=1)cfg={...cfg,...data.cfg}}catch{plan=valkenau()}
+analyze();setExample();catalog();home();
+new ResizeObserver(()=>{if(W!==surface.clientWidth||H!==surface.clientHeight)home()}).observe(surface);
+</script></html>

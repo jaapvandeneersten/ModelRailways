@@ -1,5 +1,5 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Valkenau • Cameraproef 160 × 120</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valkenau • Camera trial 160 × 120</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#183934;font:15px/1.42 system-ui,sans-serif;--edge:#ced5cb;--pine:#14584d;--muted:#546e66}
 main{width:min(1730px,96%);margin:auto;padding:20px 0}header,.row,.controls,.caption,.actions,.log,.tools,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.caption,.bar{justify-content:space-between}header{margin-bottom:17px}h1{font:500 clamp(30px,3vw,48px)/1.1 Georgia;letter-spacing:-1.3px;margin:3px 0}h1 span{color:#47766b}h2,p{margin:0}small,.kicker{font:700 11px/1.4 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#476e62}
@@ -26,72 +26,72 @@ button,select{font:600 14px system-ui;padding:10px 14px;min-height:39px;border:1
 @media(max-width:540px){.res,.slider{width:100%;flex-basis:100%}.knobs button{font-size:13px;min-width:0!important}.status{grid-template-columns:1fr 1fr}.status>div:nth-child(odd){border:0}.status>div:nth-child(4){border-left:1px solid var(--edge)}#cells{grid-template-columns:repeat(2,1fr)}h1 span{display:block}.views{gap:8px}.actions{gap:5px}.actions select{max-width:180px}.actions button,.actions select{font-size:12px;min-height:33px}.log{font-size:12px}.log span{display:none}#labline>div{width:100%}}
 </style></head><body>
 <main>
-<header><div><div class="kicker">Valkenau &nbsp; / &nbsp; Spoor N &nbsp; · &nbsp; VT 9 &nbsp; / &nbsp; Machinist 3 · 160 × 120</div><h1>Cameraproef <span>Valkenau – Bergheim</span></h1></div>
-<div class="actions"><select id="case" aria-label="Kies proefrit"><option value="all">Hele rit · vanaf West</option><option value="normal">Bord klopt · 50</option><option value="missing">Bord ontbreekt</option><option value="wrong">Verkeerd bord · 30</option><option value="red">Rood sein</option><option value="car">Wagen op het spoor</option><option value="point">Wissel verkeerd</option><option value="tunnel">Boog en tunnel</option><option value="bridge">Vakwerkbrug</option><option value="end">Aankomst Bergheim</option></select><button id="restart">↺ Opnieuw</button><select id="rate" aria-label="Tijdversnelling"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select><button id="play">Ⅱ &nbsp; Pauze</button></div></header>
+<header><div><div class="kicker">Valkenau &nbsp; / &nbsp; N scale &nbsp; · &nbsp; VT 9 &nbsp; / &nbsp; Driver 3 · 160 × 120</div><h1>Camera trial <span>Valkenau – Bergheim</span></h1></div>
+<div class="actions"><select id="case" aria-label="Choose a test run"><option value="all">Full trip · from West</option><option value="normal">Correct sign · 50</option><option value="missing">Missing sign</option><option value="wrong">Wrong sign · 30</option><option value="red">Red signal</option><option value="car">Wagon on track</option><option value="point">Incorrect turnout setting</option><option value="tunnel">Curve and tunnel</option><option value="bridge">Truss bridge</option><option value="end">Arrival at Bergheim</option></select><button id="restart">↺ Restart</button><select id="rate" aria-label="Simulation speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="3">3×</option></select><button id="play">Ⅱ &nbsp; Pause</button></div></header>
 <div class="views">
-<figure><figcaption class="caption"><b>01 &nbsp; Baan in 3D</b><div class="tools"><select id="view" aria-label="Baanweergave"><option value="follow">Volg railbus</option><option value="top">Van boven</option><option value="overview">Hele baan</option><option value="station">Valkenau</option><option value="depot">Locdepot</option><option value="point">Wisselstraat</option><option value="bridge">Bruggen</option><option value="berg">Bergheim</option><option value="free">Vrije camera</option></select><button id="minus" aria-label="Uitzoomen">−</button><button id="plus" aria-label="Inzoomen">+</button></div></figcaption>
+<figure><figcaption class="caption"><b>01 &nbsp; 3D layout</b><div class="tools"><select id="view" aria-label="Layout view"><option value="follow">Follow railbus</option><option value="top">Overhead</option><option value="overview">Entire layout</option><option value="station">Valkenau</option><option value="depot">Engine depot</option><option value="point">Station throat</option><option value="bridge">Bridges</option><option value="berg">Bergheim</option><option value="free">Free camera</option></select><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></div></figcaption>
 <div class="viewport" id="world"><canvas id="main"></canvas><div class="stamp" id="time">00:00</div><div id="error" hidden></div></div></figure>
-<figure><figcaption class="caption"><b>02 &nbsp; Cabine · VT 9</b><label><input type="checkbox" checked id="overlay"> Toon herkenning</label></figcaption>
-<div class="viewport" id="cabview"><canvas id="cab" width="896" height="504"></canvas><canvas id="marks" width="896" height="504"></canvas><div class="stamp" id="quality"></div><div class="stamp" id="distance">Camera start…</div></div></figure>
+<figure><figcaption class="caption"><b>02 &nbsp; Cab · VT 9</b><label><input type="checkbox" checked id="overlay"> Show detections</label></figcaption>
+<div class="viewport" id="cabview"><canvas id="cab" width="896" height="504"></canvas><canvas id="marks" width="896" height="504"></canvas><div class="stamp" id="quality"></div><div class="stamp" id="distance">Starting camera…</div></div></figure>
 </div>
-<section class="tune" aria-label="Cabinecamera">
+<section class="tune" aria-label="Cab camera">
 <div class="knobs">
-<label class="res" for="format">Resolutie
+<label class="res" for="format">Resolution
 <select id="format"><option value="896">896 × 504</option><option value="640">640 × 480</option><option value="480">480 × 360</option><option value="320">320 × 240</option><option value="160" selected>160 × 120</option><option value="80">80 × 60</option></select></label>
-<label class="slider" for="noise">Beeldruis <input type="range" id="noise" min="0" max="100" step="1" value="10"><output id="noiseval" for="noise">10%</output></label>
-<select id="pattern" aria-label="Ruispatroon kiezen en rit herstarten" title="Nieuw ruispatroon start de rit opnieuw"><option value="0">Ruispatroon A</option><option value="7201">Ruispatroon B</option><option value="15893">Ruispatroon C</option></select>
-<button id="clean">Helder beeld</button>
-<button id="suite">Test 6 resoluties</button>
+<label class="slider" for="noise">Image noise <input type="range" id="noise" min="0" max="100" step="1" value="10"><output id="noiseval" for="noise">10%</output></label>
+<select id="pattern" aria-label="Choose a noise pattern and restart" title="A new noise pattern restarts the run"><option value="0">Noise pattern A</option><option value="7201">Noise pattern B</option><option value="15893">Noise pattern C</option></select>
+<button id="clean">Clear image</button>
+<button id="suite">Test 6 resolutions</button>
 </div>
-<div id="labline"><div><small>Spoorherkenning</small><span id="confidence">Wacht op beeld</span></div>
-<div class="live"><small>Nu gelezen</small><span id="reading">—</span></div>
-<div class="trail"><small>Laatste 2 s</small><div id="trace" aria-label="Spoorherkenning in de laatste 40 beelden"></div></div></div>
+<div id="labline"><div><small>Track detection</small><span id="confidence">Waiting for image</span></div>
+<div class="live"><small>Latest reading</small><span id="reading">—</span></div>
+<div class="trail"><small>Last 2 s</small><div id="trace" aria-label="Track detection over the last 40 frames"></div></div></div>
 <div id="comparison" hidden>
-<div class="bar"><h2>Bordproef · 50 km/h</h2><span id="suiteInfo" role="status"></span></div>
+<div class="bar"><h2>Sign test · 50 km/h</h2><span id="suiteInfo" role="status"></span></div>
 <div id="cells"></div>
 <p class="hint" id="note"></p></div>
 </section>
-<div class="row" id="route"><small id="routeStep">Routeboek</small><b id="expect">—</b><span id="remain"></span><span id="verdict" role="status"></span><button hidden id="alarmImage">Bekijk alarmbeeld</button></div>
+<div class="row" id="route"><small id="routeStep">Route book</small><b id="expect">—</b><span id="remain"></span><span id="verdict" role="status"></span><button hidden id="alarmImage">Show alarm frame</button></div>
 <div class="status">
-<div><small>km/h · schaal</small><strong id="speed">0</strong><div id="limit" class="sub">Limiet —</div></div>
-<div><small>Machinist</small><strong id="act">Opstarten</strong><div id="reason" class="sub">Eerste beeld</div></div>
-<div><small>Eigen spoor</small><strong id="track">—</strong><div id="pairs" class="sub">Railparen</div></div>
-<div><small>Laatste sein</small><strong id="lamp">—</strong><div id="aspect" class="sub">Nog niet gezien</div></div>
-<div><small>Laatste wissel</small><strong id="point">—</strong><div class="sub">Wisselaanwijzer</div></div>
-<div><small>Station · spoor</small><strong id="station">—</strong><div id="board" class="sub">Laatste waarneming</div></div>
+<div><small>km/h · scale</small><strong id="speed">0</strong><div id="limit" class="sub">Limit —</div></div>
+<div><small>Driver</small><strong id="act">Starting up</strong><div id="reason" class="sub">First frame</div></div>
+<div><small>Own track</small><strong id="track">—</strong><div id="pairs" class="sub">Rail pairs</div></div>
+<div><small>Last signal</small><strong id="lamp">—</strong><div id="aspect" class="sub">Not yet seen</div></div>
+<div><small>Last turnout</small><strong id="point">—</strong><div class="sub">Turnout indicator</div></div>
+<div><small>Station · track</small><strong id="station">—</strong><div id="board" class="sub">Last observation</div></div>
 </div>
 <div class="lower">
-<section><div class="bar"><h2>Proefopstelling</h2><span>Verander de baan tijdens de rit</span></div>
-<div class="controls" id="lights"><button data-s="auto" aria-pressed="true">Seinen automatisch</button><button data-s="redLamp"><i class="dot red"></i>Rood</button><button data-s="yellowLamp"><i class="dot yellow"></i>Geel</button><button data-s="greenLamp"><i class="dot"></i>Groen</button></div>
-<div class="controls"><button id="points">Wissel recht</button><button id="wagon">Wagen plaatsen</button><button id="cover">Camera afdekken</button></div>
+<section><div class="bar"><h2>Test setup</h2><span>Change the layout during a run</span></div>
+<div class="controls" id="lights"><button data-s="auto" aria-pressed="true">Automatic signals</button><button data-s="redLamp"><i class="dot red"></i>Red</button><button data-s="yellowLamp"><i class="dot yellow"></i>Yellow</button><button data-s="greenLamp"><i class="dot"></i>Green</button></div>
+<div class="controls"><button id="points">Turnout straight</button><button id="wagon">Place wagon</button><button id="cover">Cover camera</button></div>
 <p id="hint" class="hint"></p></section>
-<section><div class="bar"><h2>Ritlogboek</h2><span>Waarnemingen en besluiten</span></div><div id="logs"></div></section></div>
-<details><summary>Baanspecificatie &nbsp; · &nbsp; 13 herkenningspunten van West naar Bergheim</summary>
-<p style="margin:10px 0">Afstanden in millimeters vanaf het begin van de route. De hele rit begint bij 452 mm. De drie bordproeven beginnen bij 1.730 mm. Een sein kan rood, geel of groen tonen.</p>
+<section><div class="bar"><h2>Run log</h2><span>Observations and decisions</span></div><div id="logs"></div></section></div>
+<details><summary>Layout specification &nbsp; · &nbsp; 13 landmarks from West to Bergheim</summary>
+<p style="margin:10px 0">Distances are in millimetres from the start of the route. The full run starts at 452 mm and the three sign tests at 1,730 mm. Signals can show red, yellow or green.</p>
 <ol id="sheet"></ol></details>
-<details><summary>Hoe werkt de cameraproef? &nbsp; · &nbsp; Techniek, aannames en beperkingen</summary>
-<p style="margin-top:12px"><b>Machinist 3.</b> Bij kleine seinlampen tellen ook de gedeeltelijk verlichte pixels mee. De machinist zoekt op beide flanken van een wisselaanwijzer naar een zwart vlak. Hij vergelijkt de grijstinten op een snelheidsbord met de vormen van de cijfers en de letter H. Bij de blauwe stationsborden vergelijkt hij verschillende uitlijningen van de tekst. Hij accepteert de stationsnaam en het spoornummer na minstens drie overeenkomende waarnemingen in de laatste tien beelden, met meer stemmen voor deze lezing dan voor alle andere samen. Zodra de railbus voor een rood sein stilstaat, blijft de rem vast tot de machinist geel of groen herkent. Zo kan meetruis de railbus niet laten kruipen. De remweg en noodstopregels zijn gelijk gebleven.</p>
-<p style="margin-top:8px"><b>De rit herhalen.</b> De proef start op 160 × 120 met 10% ruis. Kies een ander ruispatroon om de rit opnieuw te starten met andere toevallige pixelwaarden. Met Opnieuw houd je hetzelfde patroon. Elk patroon gebruikt dezelfde ruissterkte.</p>
-<p style="margin-top:12px"><b>Resolutie en ruis.</b> De simulator middelt de pixels van het originele beeld per sensorvak. De 4:3-standen gebruiken het volledige beeldveld met rechthoekige pixels. Daarna voegt hij per vak helderheidsruis en een kleinere kleurafwijking toe. Bij 10% is de standaardafwijking van de helderheidsruis ongeveer 10 op een schaal van 0 tot 255. Het patroon verandert per beeld en herhaalt zich bij dezelfde rit. Dit is een kunstmatige verstoring. Lensonscherpte, compressie en radiostoring worden niet nagebootst.</p>
-<p style="margin-top:8px"><b>Vergelijken.</b> De machinist krijgt het bewerkte beeld uitvergroot naar zijn vaste rekenformaat zonder extra details. Het aantal pixels bij de dwarslijn is omgerekend naar de ingestelde sensorbreedte. De groene en rode streepjes tonen per gereden beeld of de machinist het spoor volgt. Drie onzekere beelden achter elkaar leiden tot een noodstop. Bij pauze verandert alleen het voorbeeld met de live herkenning. De ritgegevens veranderen pas als je verder rijdt. In het stilstaande voorbeeld zie je de losse meting van het stationsbord, zonder bevestiging uit andere beelden.</p>
-<p style="margin-top:8px"><b>Test 6 resoluties.</b> Deze knop start zes nieuwe korte ritten met het juiste bord bij de ingestelde ruis. Elke proef stopt zodra de machinist het bord bevestigt of alarm geeft. De uitkomst geldt voor deze proef en deze herkenner. Test ook een rood sein, de wissel en de hele rit. Een gemist of verkeerd bord kan opzettelijk zijn als je zo’n scenario kiest.</p><div class="notes">
-<p><b>Cabinecamera.</b> De camera zit voor op de railbus, 16 mm boven de spoorstaaf. De horizontale beeldhoek is 81°. Een aparte Web Worker krijgt per simulatiestap van 50 ms uitsluitend 896 × 504 kleurpixels. Hij regelt de snelheid met 30 mm/s² optrekken en 64 mm/s² remmen bij een gewone stop of 125 mm/s² bij een noodstop. De simulatie volgt die opdracht zonder slip of extra vertraging. De gekleurde lijnen worden pas daarna getekend.</p>
-<p><b>De 9 mm als meetlat.</b> De machinist volgt paren lichte railkoppen. De dwarslijn markeert het gemeten paar. De geschatte optische diepte is 525 × 9 gedeeld door de pixelafstand, gecorrigeerd voor de camerahoek. In bogen en bij kruisende sporen neemt de fout toe. Voor remmen gebruikt hij de beeldhoogte van het witte vlak op een H-bord (11 mm), de diameter van een seinlamp (3,96 mm) of de tussenafstand van twee sluitlichten (10 mm). Alle afstanden zijn op de modelbaan.</p>
-<p><b>Vaste baankennis.</b> De machinist kent vooraf de rijweg, het gekozen vertrekpunt, de borden, seinlocaties en vereiste wisselstand. Hij schat de afgelegde afstand uit zijn eigen snelheidsopdrachten. Is een bord op 115 mm nog onbevestigd, of leest hij een afwijking, dan volgt een vergrendelde noodstop. Rood, geel en groen zijn geldige seinbeelden.</p>
-</div><p><b>Proefmodel.</b> De camera leest vereenvoudigde tekens in één lettertype, twee stationsnamen, lampen en een wisselaanwijzer. Hij controleert de wisseltongen niet. Sluitlichten zijn herkenbaar, andere obstakels kunnen onopgemerkt blijven. De afstandsschatting veronderstelt dat de trein zijn opdracht precies volgt. Een late seinwisseling of foute herkenning kan tot doorschieten leiden. Alleen voor simulatie.</p><div class="row"><button id="download">Bewaar ritlogboek als CSV</button><button id="source">Bewaar machinist als JavaScript</button><span>Sleep om de baan te draaien · Shift + slepen om te schuiven · Scroll om te zoomen · Spatie pauzeert</span></div></details>
+<details><summary>How the camera trial works &nbsp; · &nbsp; Methods, assumptions and limitations</summary>
+<p style="margin-top:12px"><b>Driver 3.</b> Partly lit pixels count when reading small signals. The driver looks for dark areas on both sides of the turnout indicator. It compares grey levels on a speed sign with digit and H templates. For blue station signs it tests several text alignments. It accepts a station name and track number after at least three matching readings in the last ten frames, provided these outnumber all competing readings combined. At a red signal the brake stays on until the camera sees yellow or green. This prevents image noise from making the railbus creep forward.</p>
+<p style="margin-top:8px"><b>Repeating a run.</b> The trial starts at 160 × 120 with 10% noise. Choose a different pattern to change the random pixel values. Restart repeats the same pattern. All patterns have the same noise level.</p>
+<p style="margin-top:12px"><b>Resolution and noise.</b> The simulator averages the original pixels within each sensor cell. The 4:3 settings use rectangular pixels to retain the full field of view. Each cell receives brightness noise and a smaller colour shift. At 10%, the standard deviation of the brightness noise is about 10 on a scale of 0 to 255. The pattern changes every frame and repeats when you replay the same run. The simulation omits lens blur, compression and radio interference.</p>
+<p style="margin-top:8px"><b>Comparing results.</b> The processed image is enlarged to the fixed size used by the driver. This adds no detail. The crossbar reading is scaled to the selected sensor width. Green and red marks show whether the driver could follow the track in each frame. Three uncertain frames in succession trigger an emergency stop. While paused, only the live preview changes. Run data updates when you resume. In the preview, the station sign reading comes from one frame without confirmation from other frames.</p>
+<p style="margin-top:8px"><b>Test 6 resolutions.</b> This starts six short runs with the correct sign at the selected noise level. Each ends when the driver confirms the sign or raises an alarm. Results apply to this test and this detector. Try a red signal, the turnout and a full trip too. Some scenarios deliberately omit a sign or show the wrong one.</p><div class="notes">
+<p><b>Cab camera.</b> The camera sits at the front of the railbus, 16 mm above the rail, with an 81° horizontal field of view. Every 50 ms a separate Web Worker receives only the 896 × 504 colour image. It commands acceleration at 30 mm/s² and braking at 64 mm/s² for normal stops or 125 mm/s² for emergencies. The model responds without wheel slip or additional delay. Coloured overlays are drawn afterwards.</p>
+<p><b>Using the 9 mm gauge.</b> The driver tracks pairs of bright railheads. The crossbar marks the measured pair. Estimated optical depth is 525 × 9 divided by the pixel separation, corrected for camera angle. Errors increase on curves and crossings. For braking, the driver uses the white panel on an H stop sign (11 mm high), the diameter of a signal lamp (3.96 mm) or the spacing between two tail lights (10 mm). All distances are model dimensions.</p>
+<p><b>Prior route knowledge.</b> The driver knows the route, starting point, signs, signal positions and required turnout setting. It estimates distance travelled from its own speed commands. A sign still unconfirmed at 115 mm or an unexpected reading triggers a latched emergency stop. Red, yellow and green are valid signal aspects.</p>
+</div><p><b>Limitations.</b> The camera recognises simplified characters in one typeface, two station names, lights and a turnout indicator. It cannot check the actual point blades. It can detect tail lights but may miss other obstacles. Distance estimates assume the train follows its commands exactly. A late signal change or a false reading can lead to an overrun. For simulation only.</p><div class="row"><button id="download">Save run log as CSV</button><button id="source">Save driver as JavaScript</button><span>Drag to rotate · Shift-drag to pan · Scroll to zoom · Space to pause</span></div></details>
 </main>
 <script type="application/json" id="spec">
-{"starts":{"West": [452, 40], "Perron": [1730, 40], "Oost": [2010, 50], "Wissel": [2460, 50], "Tunnel": [3070, 30], "Brug": [6060, 40], "Bergheim": [7050, 40]},"book":[
+{"starts":{"West": [452, 40], "Platform": [1730, 40], "East": [2010, 50], "Turnout": [2460, 50], "Tunnel": [3070, 30], "Bridge": [6060, 40], "Bergheim": [7050, 40]},"book":[
 [615, 17, "40 km/h"],
-[870, 3, "Inrijsein"],
+[870, 3, "Home signal"],
 [1210, 6, "Valkenau · 3"],
 [1670, 10, "H · Valkenau"],
 [1960, 20, "50 km/h"],
-[2420, 3, "Uitrijsein"],
-[2680, 5, "Rechtdoor"],
+[2420, 3, "Departure signal"],
+[2680, 5, "Straight"],
 [3010, 18, "30 km/h"],
 [4150, 20, "50 km/h"],
-[4990, 3, "Bloksein"],
+[4990, 3, "Block signal"],
 [5880, 17, "40 km/h"],
 [7310, 9, "Bergheim · 1"],
 [7610, 10, "H · Bergheim"]
@@ -99,8 +99,8 @@ button,select{font:600 14px system-ui;padding:10px 14px;min-height:39px;border:1
 </script>
 <script type="text/plain" id="machinist">
 'use strict'
-// Zelfstandige machinist. Eén ingang per vaste tijdstap: 896 × 504 RGBA, zonder metadata.
-// De uitvoer is de eigen rijregelaar (mm/s) plus een verslag voor de waarnemer.
+// Independent driver. One 896 × 504 RGBA frame per time step, no metadata.
+// Output is commanded speed in mm/s and a report for the observer.
 const W=896,H=504,F=525,DT=1/20,gauge=9,eye=16,cp=Math.cos(.14),sp=Math.sin(.14)
 const limits={17:40,18:30,20:50}
 const round=Math.round,abs=Math.abs,min=Math.min,max=Math.max
@@ -133,7 +133,7 @@ function rails(p){
  let near=pts[0],far=pts.filter(pt=>pt.z<=105).at(-1)
  let turn=far&&near&&far.z-near.z>24?((far.x-W/2)*far.z-(near.x-W/2)*near.z)/F/(far.z-near.z):0
  let ok=pts.filter(pt=>pt.z<=55).length>=4
- let curve=!ok?'Onzeker':turn<-.083?'Boog links':turn>.083?'Boog rechts':'Rechtdoor'
+ let curve=!ok?'Uncertain':turn<-.083?'Curve left':turn>.083?'Curve right':'Straight'
  return {pts,ok,curve}
 }
 const font={'0':'75557','1':'26227','2':'71747','3':'71717','4':'55711','5':'74717','6':'74757','H':'55755','V':'55552','A':'25755','L':'44447','K':'55655','E':'74747','N':'57775','U':'55557','B':'65656','R':'65655','G':'74457','I':'72227','M':'57755',' ':'00000'}
@@ -143,7 +143,7 @@ function components(p,stripes=false){
  const out=[]
  for(let i=0;i<W*285;i++){
  let r=p[4*i],g=p[4*i+1],b=p[4*i+2]
- // Kleurverschillen blijven bij een gezamenlijke helderheidsfluctuatie vrijwel constant.
+ // Brightness shifts affect colour differences only slightly.
  const rg=r-g,gb=g-b
  if(stripes){
  mask[i]=r>151&&g>149&&b>144&&abs(rg)<25&&abs(gb)<32?6:0
@@ -171,8 +171,8 @@ function components(p,stripes=false){
  }
  return out
 }
-// Zoek de beste passing van letters en cijfer op het blauwe vlak. Vergelijk
-// het contrast van alle vakjes met het volledige letterpatroon.
+// Find the best fit for the letters and digit on blue. Compare
+// cell contrast against the complete character pattern.
 function stationText(p,b){
  const {x,y,w,h}=b
  const chars='VALKENUBRGHIM123456'
@@ -237,8 +237,8 @@ function stationText(p,b){
 }
 
 function readSign(sample,x,y,w,h){
- // Kies de best passende letter op basis van alle grijswaarden. De begrenzing
- // van een klein bord kan een halve camerapixel naast de echte rand vallen.
+ // Match characters using all grey values. The edge of a small sign
+ // can be half a camera pixel away from its true position.
  let ranks=['3','4','5','H'].map(c=>({c,cost:Infinity}))
  const edge=min(2.2,.062*w)
  for(let dx of [-edge,0,edge])for(let dy of [-edge,0,edge]){
@@ -274,17 +274,17 @@ function observe(p,track){
  }else if(type===1&&h>=25&&a>.64&&a<.96&&fill>.54&&fill<.9){
  let sign=readSign(sample,x,y,w,h)
  if(!sign)continue
- id=({3:18,4:17,5:20,H:10})[sign];msg=id===10?'H · stopplaats':limits[id]+' km/h';d=11*F/h/cp/cp+2
+ id=({3:18,4:17,5:20,H:10})[sign];msg=id===10?'H · stopping point':limits[id]+' km/h';d=11*F/h/cp/cp+2
  }else if(type===6&&h>=19&&((a>.15&&a<.47&&fill>.66)||(a>.75&&a<1.34&&fill<.46&&fill>.17))){
  if(sample(x-h*.48,y)>115||sample(x+h*.48,y)>115||sample(x,y)<142)continue
- // Verwerp reflecties op masten en brugstijlen zonder zwart schild.
+ // Reject reflections on unshielded masts and bridge supports.
  let dark=0
  for(let dx of [-.45,.45])for(let dy of [-.32,-.16,0,.16,.32]){
  const j=4*(round(x+dx*h)+W*round(y+dy*h))
  if(p[j]+p[j+1]+p[j+2]<168)dark++
  }
  if(dark<(a>.6?6:8))continue
- // Volg de witte streep over de hele hoogte en controleer de donkere flanken.
+ // Track the full white stripe and check both dark flanks.
  function stripe(slope){
  let votes=0
  for(let j of [-.32,-.16,0,.16,.32]){
@@ -294,10 +294,10 @@ function observe(p,track){
  return votes>=4
  }
  if(a>.6?!(stripe(-.72)||stripe(.72)):!stripe(0))continue
- id=5;danger=a>.6;msg=danger?'Afbuigend':'Rechtdoor';d=8*F/h/cp/cp+1
+ id=5;danger=a>.6;msg=danger?'Diverging':'Straight';d=8*F/h/cp/cp+1
  }else if(type>=2&&type<=4&&a>.55&&a<1.61&&fill>.47&&y<177){
- // Een donker seinbord aan weerszijden van de ronde lamp.
- // Schat hoeveel van elke randpixel tot de lamp behoort via de kleurverzadiging.
+ // Check for a dark shield on either side of the round lamp.
+ // Estimate the fraction of each boundary pixel in the lamp using saturation.
  let area=0,sx=0,sy=0
  for(let v=max(0,round(y-h/2)-5);v<=y+h/2+5;v++)for(let u=round(x-w/2)-6;u<=min(W-1,x+w/2+6);u++){
  const j=4*(v*W+u),r=p[j],g=p[j+1],blue=p[j+2]
@@ -318,7 +318,7 @@ function observe(p,track){
  if(dark<2){area=0;break}
  }
  if(!area)continue
- id=3;msg=['','','Rood','Groen','Geel'][type];danger=type===2;d=(F*3.96/diam+2*sp*[0,0,4,14,9][type])/cp/cp+1
+ id=3;msg=['','','Red','Green','Yellow'][type];danger=type===2;d=(F*3.96/diam+2*sp*[0,0,4,14,9][type])/cp/cp+1
  }else continue
  if(d<31||d>208)continue
  let pt=track.pts.filter(q=>q.z<d+6).at(-1)
@@ -334,18 +334,18 @@ function observe(p,track){
  if(!(d>35&&d<225)||abs(l.y-r.y)>span*.16||abs(l.w-r.w)>span*.17||l.w/span>.47||l.w/span<.16)continue
  let x=(l.x+r.x)/2,rail=track.pts.filter(pt=>pt.z<d+8).at(-1)
  if(!rail||abs(rail.x-x)>span*1.6)continue
- read.push({x,y:l.y,w:span*1.45,h:l.h*1.65,d,id:21,msg:'Sluitlichten',danger:true})
+ read.push({x,y:l.y,w:span*1.45,h:l.h*1.65,d,id:21,msg:'Tail lights',danger:true})
  }
  return {read:read.sort((a,b)=>a.d-b.d),suspect}
 }
-// Vaste baanspecificatie en gekozen vertrekpunt zijn bij het starten al ingeladen.
+// Fixed layout specification and departure point loaded at startup.
 let [estimate,limit]=starts[typeof departure==='undefined'?'West':departure]
 let at=book.findIndex(e=>e[0]>estimate),confirmed=false,miss=0,alarm='',released=false
 let v=0,station='—',lastLamp='—',lastPoint='—',caution=false,brake=null,wait=0,loss=0,prior='',t=0
 const stationWindow=[]
 function drive(p){
  const track=rails(p),obs=observe(p,track),events=[],dt=DT
- // Een geïsoleerde afwijkende lezing van een klein spoornummer is onvoldoende.
+ // Ignore isolated conflicting readings of small track numbers.
  stationWindow.push(obs.read.filter(o=>o.id===6||o.id===9))
  if(stationWindow.length>10)stationWindow.shift()
  const read=obs.read.filter(o=>{
@@ -357,7 +357,7 @@ function drive(p){
  }
  return same>=3&&same>other
  })
- function trip(msg){if(!alarm){alarm=msg;events.push('Noodstop · '+msg)}}
+ function trip(msg){if(!alarm){alarm=msg;events.push('Emergency stop · '+msg)}}
  t+=dt;estimate+=v*dt
  if(brake)brake.d-=v*dt
  if(estimate>=book[at][0]&&at+1<book.length&&confirmed){
@@ -368,49 +368,49 @@ function drive(p){
  const boards=read.filter(o=>o.id!==21&&o.d<=202)
  const seen=boards.find(o=>abs(o.d-remaining)<max(22,.18*o.d))
  loss=track.ok?0:loss+1
- if(loss>=3)trip('Spoorbeeld weg')
+ if(loss>=3)trip('Track lost')
  if(seen){
  let {id,msg,d,danger}=seen
  let key=id+msg
- if(key!==prior){events.push((id===3?'Sein · ':id===5?'Wissel · ':'')+msg);prior=key}
- if(id!==kind||([6,9,5].includes(kind)&&msg!==expected))trip(msg+' i.p.v. '+expected)
+ if(key!==prior){events.push((id===3?'Signal · ':id===5?'Turnout · ':'')+msg);prior=key}
+ if(id!==kind||([6,9,5].includes(kind)&&msg!==expected))trip(msg+' instead of '+expected)
  else{
  confirmed=true;miss=0
  if(limits[id]){limit=limits[id];caution=false}
  if(id===6||id===9)station=msg
- if(id===3){lastLamp=msg;if(!danger)caution=msg==='Geel'}
+ if(id===3){lastLamp=msg;if(!danger)caution=msg==='Yellow'}
  if((id===10&&!released)||danger){
  let code=id===10&&at===book.length-1?12:id
- // Een stilstaande trein kan bij hetzelfde rode sein geen afstand winnen door beeldruis.
+ // Image noise must not let a stopped train creep past a red signal.
  if(brake?.id===3&&code===3&&v===0)d=min(d,brake.d)
  if(!brake||brake.id===code||d<brake.d)brake={id:code,msg,d}
  }else if(brake?.id===3&&id===3)brake=null
  }
  if(id===5)lastPoint=msg
- }else if(!confirmed&&remaining<=115&&!obstacle&&brake?.id!==21)trip(expected+' ontbreekt')
- else if(confirmed&&[3,5].includes(kind)&&remaining<122&&remaining>55&&++miss>=3)trip(expected+' uit beeld')
- if(boards.some(o=>o!==seen&&o.d>55&&o.d<160&&abs(o.d-remaining)>max(28,.25*o.d)))trip('Onverwacht bord of sein')
+ }else if(!confirmed&&remaining<=115&&!obstacle&&brake?.id!==21)trip(expected+' missing')
+ else if(confirmed&&[3,5].includes(kind)&&remaining<122&&remaining>55&&++miss>=3)trip(expected+' out of view')
+ if(boards.some(o=>o!==seen&&o.d>55&&o.d<160&&abs(o.d-remaining)>max(28,.25*o.d)))trip('Unexpected sign or signal')
  if(obstacle&&(!brake||brake.id===21||obstacle.d<brake.d)){
- if(brake?.id!==21)events.push('Sluitlichten')
+ if(brake?.id!==21)events.push('Tail lights')
  brake={id:21,msg:obstacle.msg,d:obstacle.d}
  }
  if(brake?.id===21&&!obstacle&&track.pts.at(-1)?.z>brake.d+35)brake=null
- let cruise=min(limit,caution?20:55,track.curve.startsWith('Boog')?32:55)
- let target=cruise/.576,reason=caution?'Voorzichtig op geel':track.curve.startsWith('Boog')?'Boogsnelheid':'Vrije baan'
+ let cruise=min(limit,caution?20:55,track.curve.startsWith('Curve')?32:55)
+ let target=cruise/.576,reason=caution?'Proceed with caution on yellow':track.curve.startsWith('Curve')?'Curve speed':'Clear track'
  if(brake){
  let gap=brake.d-61
  target=min(target,Math.sqrt(2*46*max(0,gap-3)),max(0,gap*3))
- reason=({3:'Sein · '+brake.msg,10:'Perronstop',12:'Eindpunt',21:'Wagen op het spoor'})[brake.id]
+ reason=({3:'Signal · '+brake.msg,10:'Platform stop',12:'Terminus',21:'Wagon on track'})[brake.id]
  if(v<.1&&target===0&&brake.id===10&&!alarm){
- wait+=dt;reason='Instappen · '+Math.ceil(5-wait)+' s'
- if(wait>=5){wait=0;released=true;brake=null;events.push('Vertrek na halte')}
+ wait+=dt;reason='Boarding · '+Math.ceil(5-wait)+' s'
+ if(wait>=5){wait=0;released=true;brake=null;events.push('Departing after stop')}
  }
  }
  if(alarm){target=0;reason=alarm}
  let prev=v
  v=max(v-(alarm?125:64)*dt,min(v+30*dt,target))
  if(v<.01)v=0
- let action=alarm?'Noodstop':v===0?'Stilstand':v<prev-.01?'Remmen':v>prev+.01?'Optrekken':'Rijden'
+ let action=alarm?'Emergency stop':v===0?'Stopped':v<prev-.01?'Braking':v>prev+.01?'Accelerating':'Running'
  return {v,limit,station,lastLamp,lastPoint,track,read,action,reason,events,stop:alarm?null:brake?.d,at:t,index:at,alarm,confirmed,expected,remaining}
 }
 self.onmessage=e=>self.postMessage(drive(new Uint8ClampedArray(e.data)))
@@ -515,17 +515,17 @@ const rail=routes.map(measure)
 function glide(t,span,ramp=3.7){let a=clamp(t,0,span);return (a<ramp?a*a/(2*ramp):a>span-ramp?span-ramp-(span-a)**2/(2*ramp):a-ramp/2)/(span-ramp)}
 // Passenger, mixed and local goods consists. Lengths refer to the model in mm.
 const roster=[
- ['N 12','Stoomtrein','steam green green green green','p','#39644e'],
- ['N 24','Buurtspoor','wine cream cream cream','p','#963e34'],
- ['N 36','Personentrein','pine silver silver silver silver','p','#467c78'],
- ['N 48','Posttrein','steam mail green mail','p','#b78325'],
- ['G 51','Houttrein','diesel wood wood wood wood wood wood van','g','#935634'],
- ['G 63','Ketelwagens','wine tank tank tank rusttank rusttank van','g','#537684'],
- ['G 75','Kolentrein','steam coal coal coal coal coal coal coal coal coal','g','#47494c'],
- ['G 87','Bonte goederentrein','pine wood van open rusttank coal mail wood tank van van','g','#945b46'],
+ ['N 12','Steam passenger','steam green green green green','p','#39644e'],
+ ['N 24','Local passenger','wine cream cream cream','p','#963e34'],
+ ['N 36','Passenger train','pine silver silver silver silver','p','#467c78'],
+ ['N 48','Mail train','steam mail green mail','p','#b78325'],
+ ['G 51','Timber train','diesel wood wood wood wood wood wood van','g','#935634'],
+ ['G 63','Tank wagons','wine tank tank tank rusttank rusttank van','g','#537684'],
+ ['G 75','Coal train','steam coal coal coal coal coal coal coal coal coal','g','#47494c'],
+ ['G 87','Mixed freight','pine wood van open rusttank coal mail wood tank van van','g','#945b46'],
  ['VT 9','Railbus','red red','r','#bf3e31'],
- ['R 10','Rangeertrein','shunt open open van','s','#c58127'],
- ['D','Depotloc','diesel','d','#2a5274']
+ ['R 10','Shunting train','shunt open open van','s','#c58127'],
+ ['D','Depot loco','diesel','d','#2a5274']
 ]
 const sets=roster.map(x=>x[2].split(' ')),lengths={steam:104,green:106,red:86,diesel:99,wood:77,coal:63,tank:74,van:68,shunt:61,open:63,wine:91,cream:118,pine:99,silver:106,mail:68,rusttank:74}
 const places=sets.map(a=>{let k=0;return a.map(type=>{let L=lengths[type],d=k+L/2;k+=L+2;return{type,L,d}})})
@@ -1011,7 +1011,7 @@ function buildMountain(){
 function workshop(){
  const teal=0x194e50,stone=0xc9bba2,sand=0xeabc61,ox=0x8d422f,dark=0x30393c
  function plate(x,y,z,text,color=teal){
- const glyph={A:'25755',B:'65656',D:'65556',E:'74747',H:'55755',I:'72227',K:'55655',L:'44447',O:'75557',R:'65655',S:'74717',T:'72222',U:'55557',W:'55575'}
+ const glyph={C:'74447',A:'25755',B:'65656',D:'65556',E:'74747',H:'55755',I:'72227',K:'55655',L:'44447',O:'75557',R:'65655',S:'74717',T:'72222',U:'55557',W:'55575'}
  let w=text.length*4+3
  box(x,y,z,w,1,8,color)
  ;[...text].forEach((ch,n)=>[...glyph[ch]].forEach((m,j)=>{for(let k=0;k<3;k++)if((+m)&(4>>k))box(x-(text.length-1)*2+n*4+k-1,y+.56,z+5.75-j,.99,.42,1,white)}))
@@ -1071,13 +1071,13 @@ function workshop(){
  box(0,0,23,41,10,2,teal);box(0,0,25,42,11,.9,stone)
  for(let j=0;j<9;j++)beam(V(4+sin(j*PI/9)*6,0,12-j*.98),V(4+sin((j+1)*PI/9)*6,0,12-(j+1)*.98),.96,coal)
  plate(0,5.5,20,'DIESEL')
- at(280,283);box(0,0,10,22,1,8,iron);plate(0,1,10,'RUST')
+ at(280,283);box(0,0,10,22,1,8,iron);plate(0,1,10,'IDLE')
  for(let j of [-8,8])box(j,0,1,1,1,11,dark)
  for(let j of [-1,1])for(let k=0;k<3;k++){
  let x=55+k*7,y=11+j*3.2
  cylinder(x,y,0,3,6,j>0?red:teal);for(let z of [2,5])cylinder(x,y,z,3.15,.5,white)}
  house(528,296,0,64,34,23,0xb96f45,0x525556)
- plate(0,18,16,'LOK')
+ plate(0,18,16,'LOCO')
  at(0,0)
  for(let [x,y]of [[386,177],[448,244],[304,282],[526,269],[550,181]]){lamp(x,y);person(x+5,y)}
  for(let j=0;j<16;j++)tree(r(590,674),r(240,278),0,r(18,35),true)
@@ -1154,7 +1154,7 @@ post('V','VALKENAU 3');post('B','BERGHEIM 1')
 post('halt','H');post('end','H')
 post('40','4');post('30','3');post('50','5')
 mesh('tail',()=>{train('van');for(let j of [-5,5]){cylinder(-34,j,11,2.05,-1,0x141819,16,0);cylinder(-35.1,j,11,1.45,-.25,0xff150d,16,0)}})
-// De basisbaan en het routeboek gebruiken dezelfde vaste baanspecificatie.
+// The layout and route book share the same fixed specification.
 const planText=document.getElementById('spec').textContent
 const plan=JSON.parse(planText)
 const signs=plan.book.map(([d,id],i)=>[d,id===10?(i===plan.book.length-1?'end':'halt'):({3:'light',5:'points',6:'V',9:'B',17:'40',18:'30',20:'50'})[id]])
@@ -1264,7 +1264,7 @@ function pixels(t){
 
 const $=id=>document.getElementById(id),canvas=$('main'),gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:"high-performance"})
 function engine(){
- if(!gl)throw Error('WebGL 2 ontbreekt. Open het bestand in een recente browser met grafische versnelling of bekijk de losse film.')
+ if(!gl)throw Error('WebGL 2 is unavailable. Use a recent browser with graphics acceleration enabled.')
  const make=(vs,fs)=>{
  let program=gl.createProgram()
  for(let [type,src]of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
@@ -1316,7 +1316,7 @@ function engine(){
  gl.texImage2D(T,0,gl.DEPTH_COMPONENT24,4096,1024,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null)
  for(let [par,val]of [[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(T,par,val)
  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,T,tex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE)
- if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('De browser ondersteunt de schaduwweergave niet.')
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('This browser does not support the shadow display.')
  gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)
  function paint(sh,list){
  for(let [id,x,y,z,c,s,k,tilt] of list){
@@ -1345,7 +1345,7 @@ const sensors=[896,640,480,320,160,80]
 const sensorH=w=>w===W?H:w*3/4
 const formatText=w=>w+' × '+sensorH(w)
 const settings=()=>({w:+$('format').value,n:+$('noise').value})
-const descriptor=({w,n})=>formatText(w)+' · '+n+'% ruis'
+const descriptor=({w,n})=>formatText(w)+' · '+n+'% noise'
 let grid
 function makeMap(a,b){
  const first=new Int32Array(a),left=new Float32Array(a)
@@ -1405,12 +1405,12 @@ function traceFrame(valid){
 }
 function liveRead(q,opt,preview=false){
  showing=q
- $('quality').textContent=(preview?($('alarmImage').dataset.state==='alarm'?'Alarmbeeld · ':'Voorbeeld · '):'')+descriptor(opt)
+ $('quality').textContent=(preview?($('alarmImage').dataset.state==='alarm'?'Alarm frame · ':'Preview · '):'')+descriptor(opt)
  $('quality').className='stamp'+(preview?' preview':'')
- $('confidence').textContent=q.track.ok?'Spoor gevolgd': 'Spoor onzeker'
+ $('confidence').textContent=q.track.ok?'Tracking rails': 'Track uncertain'
  $('confidence').style.color=q.track.ok?'#135e47':'#a12e17'
- $('reading').textContent=q.read.filter(o=>o.d<=203).map(o=>o.msg).join(' · ')||'Geen teken'
- $('reading').title=preview?'Voorbeeld op het stilstaande beeld':'Alleen in dit beeld'
+ $('reading').textContent=q.read.filter(o=>o.d<=203).map(o=>o.msg).join(' · ')||'No sign'
+ $('reading').title=preview?'Preview of paused frame':'This frame only'
  overlay(q)
 }
 function closeReview(){previewId++;review?.terminate();review=null}
@@ -1422,7 +1422,7 @@ function previewStill(){
  displayPixels(p);overlay(null)
  closeReview()
  const id=previewId
- const inspect=src.split('// Vaste baanspecificatie')[0]+'\nself.onmessage=e=>{const p=new Uint8ClampedArray(e.data),track=rails(p);self.postMessage({track,read:observe(p,track).read})}'
+ const inspect=src.split('// Fixed layout specification')[0]+'\nself.onmessage=e=>{const p=new Uint8ClampedArray(e.data),track=rails(p);self.postMessage({track,read:observe(p,track).read})}'
  const u=URL.createObjectURL(new Blob([inspect],{type:'text/javascript'}))
  const w=review=new Worker(u);URL.revokeObjectURL(u)
  w.onmessage=e=>{if(id===previewId&&!play){liveRead(e.data,opt,true);closeReview()}}
@@ -1432,7 +1432,7 @@ function controlsChanged(){
  if(trial)return
  $('noiseval').textContent=$('noise').value+'%'
  revise=true
- if(!play)$('hint').textContent='Voorbeeld op hetzelfde beeld. De ritgegevens blijven staan. '+(done?'Kies Opnieuw voor een nieuwe rit.':'Kies Verder om door te rijden.')
+ if(!play)$('hint').textContent='Preview of the same frame. Run data is unchanged. '+(done?'Choose Restart for a new run.':'Choose Resume to continue.')
 }
 $('format').onchange=controlsChanged
 $('noise').oninput=controlsChanged
@@ -1440,7 +1440,7 @@ $('clean').onclick=()=>{$('format').value=W;$('noise').value=0;controlsChanged()
 const blocked=['case','pattern','restart','cover','wagon','points','format','noise','clean','play','rate']
 function setTestMode(active){
  for(let el of [...blocked.map($),...document.querySelectorAll('[data-s]'),...$('cells').children])el.disabled=active
- $('suite').textContent=active?'Stop de test':'Test 6 resoluties'
+ $('suite').textContent=active?'Stop test':'Test 6 resolutions'
  $('suite').className=active?'running':''
 }
 function startTrial(){
@@ -1450,19 +1450,19 @@ function startTrial(){
  $('comparison').hidden=false;$('cells').replaceChildren()
  for(const w of sensors){
   const el=document.createElement('button')
-  el.innerHTML=formatText(w)+'<span>Wacht</span>'
+  el.innerHTML=formatText(w)+'<span>Waiting</span>'
   el.onclick=()=>{if(trial)return;$('case').value='normal';$('format').value=w;$('noise').value=n;controlsChanged();reset()}
   $('cells').appendChild(el)
  }
  $('case').value='normal'
- $('note').textContent='Zes ritten vanaf hetzelfde vertrekpunt. Elke proef eindigt bij herkenning of een noodstop. De afstand is de schatting van de machinist.'
+ $('note').textContent='Six runs from the same starting point. Each ends on recognition or an emergency stop. Distance is estimated by the driver.'
  setTestMode(true);nextTrial()
 }
 function nextTrial(){
  const {i,n}=trial
  $('format').value=sensors[i]
- $('suiteInfo').textContent=(i+1)+' / 6 · '+n+'% ruis'
- const cell=$('cells').children[i];cell.className='testing';cell.lastElementChild.textContent='Bezig…'
+ $('suiteInfo').textContent=(i+1)+' / 6 · '+n+'% noise'
+ const cell=$('cells').children[i];cell.className='testing';cell.lastElementChild.textContent='Testing…'
  reset()
 }
 function scoreTrial(q){
@@ -1470,8 +1470,8 @@ function scoreTrial(q){
  const cell=$('cells').children[trial.i]
  const good=!q.alarm&&q.confirmed
  cell.className=good?'pass':'bad'
- cell.lastElementChild.textContent=good?'Gelezen · '+num(q.remaining)+' mm':q.alarm==='Spoorbeeld weg'?'Spoor kwijt':q.alarm.includes('ontbreekt')?'Bord gemist':'Afwijking'
- cell.title=q.alarm||'50 km/h correct herkend'
+ cell.lastElementChild.textContent=good?'Read · '+num(q.remaining)+' mm':q.alarm==='Track lost'?'Track lost':q.alarm.includes('missing')?'Sign missed':'Mismatch'
+ cell.title=q.alarm||'50 km/h identified correctly'
  trial.i++;if(good)trial.pass++
  play=false;done=true;testComplete=true
  if(trial.i===sensors.length)finishTrial(false)
@@ -1479,8 +1479,8 @@ function scoreTrial(q){
 }
 function finishTrial(cancel){
  const t=trial;trial=null;setTestMode(false)
- $('suiteInfo').textContent=(cancel?'Afgebroken · ':'')+t.pass+' van '+t.i+' gelezen · '+t.n+'% ruis'
- $('note').textContent='Klik op een resolutie om de rit met deze instellingen te herhalen. De afstand is de geschatte afstand tot het bord bij de eerste herkenning. Deze proef test alleen het 50-bord.'
+ $('suiteInfo').textContent=(cancel?'Stopped · ':'')+t.pass+' of '+t.i+' recognised · '+t.n+'% noise'
+ $('note').textContent='Select a resolution to repeat the run with these settings. Distance is the estimated range to the sign at first detection. This trial tests only the 50 sign.'
  if(cancel){$('format').value=t.orig;$('case').value=t.previous;reset();return}
  play=false;done=true;testComplete=true;sync()
 }
@@ -1491,19 +1491,19 @@ $('alarmImage').onclick=()=>{
  const inspect=$('alarmImage').dataset.state!=='alarm'
  if(inspect){endFrame=lastFrame;lastFrame=failureFrame}
  else lastFrame=endFrame
- $('alarmImage').textContent=inspect?'Terug naar stilstand':'Bekijk alarmbeeld'
+ $('alarmImage').textContent=inspect?'Back to stopped view':'Show alarm frame'
  $('alarmImage').dataset.state=inspect?'alarm':''
- $('hint').textContent=inspect?'Beeld bij de eerste fout. Pas de camera aan en kijk of de machinist het teken hier weer kan lezen. De noodstop blijft vergrendeld.':'De rit staat stil. Kies Opnieuw om de proef te herhalen.'
+ $('hint').textContent=inspect?'First error frame. Adjust the camera to see whether the driver can now read the sign. The emergency stop stays latched.':'Stopped. Choose Restart to repeat the trial.'
  revise=true
 }
 
 const rows=plan.book.map(([d,id,label])=>{
  let row=document.createElement('li')
- row.innerHTML='<span>'+d+' mm</span>'+(id===5?'Wissel · ':'')+label
+ row.innerHTML='<span>'+d+' mm</span>'+(id===5?'Turnout · ':'')+label
  $('sheet').appendChild(row)
  return row
 })
-const departureName={all:'West',missing:'Perron',wrong:'Perron',normal:'Perron',red:'Oost',car:'Oost',point:'Wissel',tunnel:'Tunnel',bridge:'Brug',end:'Bergheim'}
+const departureName={all:'West',missing:'Platform',wrong:'Platform',normal:'Platform',red:'East',car:'East',point:'Turnout',tunnel:'Tunnel',bridge:'Bridge',end:'Bergheim'}
 function driverText(){return "'use strict'\nconst {book,starts}="+planText.trim()+";\nconst departure="+JSON.stringify(departureName[startCase])+";\n"+src}
 let brain,covered=false,held=0,busy=false,next=0,done=false,report,historyLog=[],previousAction='',startCase='all'
 const num=Math.round
@@ -1551,7 +1551,7 @@ function log(msg){
 function overlay(q){
  mark.clearRect(0,0,W,H)
  let pts=q?.track.pts||[],measure=pts.find(p=>p.z>=80)||pts.at(-1)
- $('distance').textContent=measure?'9 mm ↔ '+num((measure.r-measure.l)*(showing===report?(sending?.w||W):settings().w)/W)+' px  ·  ≈ '+num(measure.range)+' mm vooruit':'Geen railpaar'
+ $('distance').textContent=measure?'9 mm ↔ '+num((measure.r-measure.l)*(showing===report?(sending?.w||W):settings().w)/W)+' px  ·  ≈ '+num(measure.range)+' mm ahead':'No rail pair'
  if(!$('overlay').checked||!q){$('distance').hidden=true;return}
  $('distance').hidden=false
  if(pts.length){
@@ -1578,34 +1578,34 @@ function dashboard(q){
  if(q.alarm&&!lockInfo){failureFrame=lastFrame;lockInfo=descriptor(sending)+' · '+q.alarm}
 
  rows.forEach((r,i)=>r.className=i===q.index?'current':'')
- $('routeStep').textContent='Routeboek · '+(q.index+1)+' / '+rows.length
+ $('routeStep').textContent='Route book · '+(q.index+1)+' / '+rows.length
  $('expect').textContent=q.expected
- $('remain').textContent='Nog circa '+num(q.remaining)+' mm'
- $('verdict').textContent=q.alarm?'Noodstop · '+lockInfo:q.confirmed?'Herkend op eigen spoor':'Nog te bevestigen'
+ $('remain').textContent='About '+num(q.remaining)+' mm'
+ $('verdict').textContent=q.alarm?'Emergency stop · '+lockInfo:q.confirmed?'Confirmed on own track':'Awaiting confirmation'
  $('route').className='row '+(q.alarm?'fault':q.confirmed?'match':'')
  $('time').textContent='VT 9   ·   '+clockText(time)
- $('speed').textContent=num(q.v*.576);$('limit').textContent='Bordlimiet '+q.limit
- $('act').textContent=q.action;$('act').className=q.alarm||q.action==='Remmen'||q.action==='Stilstand'?'brake':''
+ $('speed').textContent=num(q.v*.576);$('limit').textContent='Sign limit '+q.limit
+ $('act').textContent=q.action;$('act').className=q.alarm||q.action==='Braking'||q.action==='Stopped'?'brake':''
  $('reason').textContent=q.reason+(q.stop?' · ≈ '+num(q.stop)+' mm':'')
- $('track').textContent=q.track.curve;$('pairs').textContent=q.track.pts.length+' gemeten railparen'
- $('lamp').textContent=q.lastLamp;$('lamp').style.color=({Rood:'#bb3021',Geel:'#9a6403',Groen:'#147144'})[q.lastLamp]||''
- $('aspect').textContent=q.read.some(d=>d.id===3&&d.d<202)?'In beeld':q.lastLamp==='—'?'Nog niet gezien':'Uit beeld'
+ $('track').textContent=q.track.curve;$('pairs').textContent=q.track.pts.length+' rail pairs measured'
+ $('lamp').textContent=q.lastLamp;$('lamp').style.color=({Red:'#bb3021',Yellow:'#9a6403',Green:'#147144'})[q.lastLamp]||''
+ $('aspect').textContent=q.read.some(d=>d.id===3&&d.d<202)?'In view':q.lastLamp==='—'?'Not yet seen':'Out of view'
  $('point').textContent=q.lastPoint;$('station').textContent=q.station
- $('board').textContent=q.station==='—'?'Nog niet gezien':'Laatst gelezen bord'
+ $('board').textContent=q.station==='—'?'Not yet seen':'Last sign read'
  for(let e of q.events)log(e)
- if(q.action!==previousAction&&(q.action==='Remmen'||q.action==='Stilstand'||previousAction==='Stilstand'&&q.action==='Optrekken'))log(q.action+' · '+q.reason)
+ if(q.action!==previousAction&&(q.action==='Braking'||q.action==='Stopped'||previousAction==='Stopped'&&q.action==='Accelerating'))log(q.action+' · '+q.reason)
  previousAction=q.action
 }
 function sync(){
  for(let b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',String(signal===b.dataset.s))
- $('cover').textContent=covered?'Camera vrijgeven':'Camera afdekken'
- $('points').textContent=aligned?'Wissel recht':'Wissel afbuigend'
- $('wagon').textContent=blockCar?'Wagen weghalen':'Wagen plaatsen'
+ $('cover').textContent=covered?'Uncover camera':'Cover camera'
+ $('points').textContent=aligned?'Turnout straight':'Turnout diverging'
+ $('wagon').textContent=blockCar?'Remove wagon':'Place wagon'
  for(let [id,on] of [['cover',covered],['points',!aligned],['wagon',blockCar]])$(id).setAttribute('aria-pressed',String(on))
  $('points').disabled=!!trial||pos>2660;$('wagon').disabled=!!trial||pos>2165&&!blockCar
- $('play').textContent=done?'↺ Nieuwe rit':play?'Ⅱ  Pauze':'▶  Verder'
- if(trial||testComplete){$('hint').textContent=trial?'Bordproef bezig. De machinist krijgt alleen de gekozen beeldkwaliteit.':'De proef is gepauzeerd op het laatste resultaat. Kies een van de zes resoluties voor een nieuwe rit.';return}
- $('hint').textContent=report?.alarm?'Noodstop vergrendeld. Kies Opnieuw of selecteer een andere proefrit.':done?'Einde van de proef. Bekijk het logboek of start een nieuwe rit.':covered?'De camera is afgedekt. Bij wegvallen van het spoorbeeld volgt een noodstop.':blockCar?'De wagen staat voor het uitrijsein. Haal de wagen weg zodra de railbus stilstaat.':!aligned?'De rijweg vraagt rechtdoor. De camera ziet straks de afbuigende stand.':signal==='redLamp'?'Alle proefseinen staan op rood. Kies groen om de railbus na de stop te laten vertrekken.':departureName[startCase]==='Perron'?'Het routeboek vermeldt 50 km/h na het perron. Vergelijk de drie bordproeven vanaf hetzelfde vertrekpunt.':'In de hele rit staat het uitrijsein eerst op rood. Na vijf seconden stilstand wordt het groen. Kies een proefrit voor een aparte test.'
+ $('play').textContent=done?'↺ New run':play?'Ⅱ  Pause':'▶  Resume'
+ if(trial||testComplete){$('hint').textContent=trial?'Testing sign recognition at the selected image quality.':'Paused at the last result. Select one of the six resolutions for a new run.';return}
+ $('hint').textContent=report?.alarm?'Emergency stop latched. Choose Restart or another test run.':done?'Test complete. Review the log or start a new run.':covered?'Camera covered. Loss of the track image will trigger an emergency stop.':blockCar?'A wagon is blocking the departure signal. Remove it once the railbus stops.':!aligned?'The route requires a straight turnout. The camera will see a diverging indication.':signal==='redLamp'?'All test signals are red. Choose green to let the railbus depart after stopping.':departureName[startCase]==='Platform'?'The route book specifies 50 km/h beyond the platform. Compare the three sign tests from the same starting point.':'On the full trip the departure signal starts at red and turns green after five seconds at a standstill. Choose a scenario for an individual test.'
 }
 function toggle(){if(trial)return;closeReview();if(done){reset();return}play=!play;next=0;sync()}
 $('play').onclick=toggle;$('restart').onclick=reset;$('case').onchange=reset
@@ -1616,9 +1616,9 @@ $('points').onclick=()=>{aligned=!aligned;dirty=true;sync()}
 $('wagon').onclick=()=>{blockCar=!blockCar;dirty=true;sync()}
 for(let b of document.querySelectorAll('[data-s]'))b.onclick=()=>{signal=b.dataset.s;dirty=true;sync()}
 window.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.matches('select,input,button')){e.preventDefault();toggle()}})
-function fail(msg){if(trial){trial=null;setTestMode(false);$('suiteInfo').textContent='Proef onderbroken'}play=false;busy=false;$('error').hidden=false;$('error').textContent=msg;sync()}
+function fail(msg){if(trial){trial=null;setTestMode(false);$('suiteInfo').textContent='Test interrupted'}play=false;busy=false;$('error').hidden=false;$('error').textContent=msg;sync()}
 function reset(){
- failureFrame=endFrame=pendingView=null;$('alarmImage').hidden=true;$('alarmImage').dataset.state='';$('alarmImage').textContent='Bekijk alarmbeeld'
+ failureFrame=endFrame=pendingView=null;$('alarmImage').hidden=true;$('alarmImage').dataset.state='';$('alarmImage').textContent='Show alarm frame'
  closeReview();lockInfo='';testComplete=false;lastFrame=null;showing=null;revise=false;seedTick=Number($('pattern').value);sending=null;historyBars=[]
  for(let b of bars)b.className=''
  overlay(null)
@@ -1629,7 +1629,7 @@ function reset(){
  let workerURL=URL.createObjectURL(new Blob([driverText()],{type:'text/javascript'}))
  let w=brain=new Worker(workerURL)
  URL.revokeObjectURL(workerURL)
- w.onerror=e=>{if(w===brain)fail('Machinist niet gestart. Open het gedownloade bestand in Chrome of Firefox. '+e.message)}
+ w.onerror=e=>{if(w===brain)fail('Driver failed to start. Open the downloaded file in Chrome or Firefox. '+e.message)}
  w.onmessage=e=>{
  if(w!==brain)return
  let q=report=e.data
@@ -1638,13 +1638,13 @@ function reset(){
  if(q.v===0&&pos>2320&&pos<2420&&signal==='auto'){if(++held>=100)release=true}else held=0
  let prev=pos;pos+=q.v/20;time+=.05
  let violated=signs.some(([d,name])=>prev<d&&pos>=d&&((name==='light'&&aspect(d)==='redLamp')||(name==='points'&&!aligned)||name==='end'))
- if((blockCar&&pos>=2274)||violated||pos>=7655){log('Proef mislukt · grens gepasseerd');done=true;play=false;$('act').textContent='Proef gestopt';$('reason').textContent='Grens gepasseerd'}
- if(q.v===0&&q.alarm){$('alarmImage').hidden=!!trial;done=true;play=false;log('Stilstand · noodstop vergrendeld')}
- if(q.v===0&&q.reason==='Eindpunt'&&!violated&&pos<7655){
+ if((blockCar&&pos>=2274)||violated||pos>=7655){log('Test failed · limit passed');done=true;play=false;$('act').textContent='Test stopped';$('reason').textContent='Limit passed'}
+ if(q.v===0&&q.alarm){$('alarmImage').hidden=!!trial;done=true;play=false;log('Stopped · emergency stop latched')}
+ if(q.v===0&&q.reason==='Terminus'&&!violated&&pos<7655){
  done=true;play=false
- $('verdict').textContent='Aangekomen · '+q.station
- $('remain').textContent=startCase==='all'?'Alle '+rows.length+' punten bevestigd':'Halte bereikt'
- log('Aangekomen · '+q.station)
+ $('verdict').textContent='Arrived · '+q.station
+ $('remain').textContent=startCase==='all'?'All '+rows.length+' landmarks confirmed':'Stop reached'
+ log('Arrived · '+q.station)
  }
  if(done||$('points').disabled!==(pos>2660)||$('wagon').disabled!==(pos>2165&&!blockCar))sync()
  busy=false
@@ -1675,9 +1675,9 @@ function frame(now){
 function save(name,content,mime){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-$('source').onclick=()=>save('Valkenau-Machinist.js',driverText(),'text/javascript')
-$('download').onclick=()=>save('Valkenau-Ritlog.csv','\ufeffTijd;Gebeurtenis;km/h;Resolutie;Ruis (%)\n'+historyLog.map(a=>a.join(';')).join('\n'),'text/csv')
-try{draw=engine()}catch(e){$('error').hidden=false;$('error').textContent='Voor de baanweergave is WebGL 2 nodig. De cabine werkt zelfstandig.'}
+$('source').onclick=()=>save('Valkenau-Driver.js',driverText(),'text/javascript')
+$('download').onclick=()=>save('Valkenau-Run.csv','\ufeffTime;Event;km/h;Resolution;Noise (%)\n'+historyLog.map(a=>a.join(';')).join('\n'),'text/csv')
+try{draw=engine()}catch(e){$('error').hidden=false;$('error').textContent='The layout view requires WebGL 2. The cab works independently.'}
 try{reset();requestAnimationFrame(frame)}catch(e){fail(e.message)}
 
 </script></body></html>
